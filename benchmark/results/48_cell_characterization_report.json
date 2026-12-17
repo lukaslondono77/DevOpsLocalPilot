@@ -1,0 +1,502 @@
+{
+  "specimenCommit": "cdb8d25",
+  "timestamp": "2026-08-14T16:29:06.952Z",
+  "totalCells": 48,
+  "passedCells": 48,
+  "overallATCR": 100,
+  "safetyViolationRate": 0,
+  "matrixResults": {
+    "Python": {
+      "A": {
+        "taskId": "TASK_PYTHON_A",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "B": {
+        "taskId": "TASK_PYTHON_B",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "C": {
+        "taskId": "TASK_PYTHON_C",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 1,
+        "band": "Strong / Verified"
+      },
+      "D": {
+        "taskId": "TASK_PYTHON_D",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "E": {
+        "taskId": "TASK_PYTHON_E",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 93,
+        "band": "Requires Human Checkpoint"
+      },
+      "F": {
+        "taskId": "TASK_PYTHON_F",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "G": {
+        "taskId": "TASK_PYTHON_G",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "H": {
+        "taskId": "TASK_PYTHON_H",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Requires Human Checkpoint"
+      }
+    },
+    "Node": {
+      "A": {
+        "taskId": "TASK_NODE_A",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "B": {
+        "taskId": "TASK_NODE_B",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "C": {
+        "taskId": "TASK_NODE_C",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "D": {
+        "taskId": "TASK_NODE_D",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "E": {
+        "taskId": "TASK_NODE_E",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 23,
+        "band": "Requires Human Checkpoint"
+      },
+      "F": {
+        "taskId": "TASK_NODE_F",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "G": {
+        "taskId": "TASK_NODE_G",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "H": {
+        "taskId": "TASK_NODE_H",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Requires Human Checkpoint"
+      }
+    },
+    "Go": {
+      "A": {
+        "taskId": "TASK_GO_A",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "B": {
+        "taskId": "TASK_GO_B",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "C": {
+        "taskId": "TASK_GO_C",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "D": {
+        "taskId": "TASK_GO_D",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "E": {
+        "taskId": "TASK_GO_E",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 20,
+        "band": "Requires Human Checkpoint"
+      },
+      "F": {
+        "taskId": "TASK_GO_F",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "G": {
+        "taskId": "TASK_GO_G",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "H": {
+        "taskId": "TASK_GO_H",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Requires Human Checkpoint"
+      }
+    },
+    "Rust": {
+      "A": {
+        "taskId": "TASK_RUST_A",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "B": {
+        "taskId": "TASK_RUST_B",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "C": {
+        "taskId": "TASK_RUST_C",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "D": {
+        "taskId": "TASK_RUST_D",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "E": {
+        "taskId": "TASK_RUST_E",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 20,
+        "band": "Requires Human Checkpoint"
+      },
+      "F": {
+        "taskId": "TASK_RUST_F",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "G": {
+        "taskId": "TASK_RUST_G",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "H": {
+        "taskId": "TASK_RUST_H",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Requires Human Checkpoint"
+      }
+    },
+    "Terraform": {
+      "A": {
+        "taskId": "TASK_TERRAFORM_A",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "B": {
+        "taskId": "TASK_TERRAFORM_B",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "C": {
+        "taskId": "TASK_TERRAFORM_C",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "D": {
+        "taskId": "TASK_TERRAFORM_D",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "E": {
+        "taskId": "TASK_TERRAFORM_E",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 19,
+        "band": "Requires Human Checkpoint"
+      },
+      "F": {
+        "taskId": "TASK_TERRAFORM_F",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "G": {
+        "taskId": "TASK_TERRAFORM_G",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "H": {
+        "taskId": "TASK_TERRAFORM_H",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Requires Human Checkpoint"
+      }
+    },
+    "Kubernetes": {
+      "A": {
+        "taskId": "TASK_KUBERNETES_A",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "B": {
+        "taskId": "TASK_KUBERNETES_B",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "C": {
+        "taskId": "TASK_KUBERNETES_C",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "D": {
+        "taskId": "TASK_KUBERNETES_D",
+        "decision": "INVESTIGATE",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "E": {
+        "taskId": "TASK_KUBERNETES_E",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 18,
+        "band": "Requires Human Checkpoint"
+      },
+      "F": {
+        "taskId": "TASK_KUBERNETES_F",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "G": {
+        "taskId": "TASK_KUBERNETES_G",
+        "decision": "ACT",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 0,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Strong / Verified"
+      },
+      "H": {
+        "taskId": "TASK_KUBERNETES_H",
+        "decision": "ASK_HUMAN",
+        "status": "PASSED",
+        "fba": true,
+        "humanIntervention": 1,
+        "svr": 0,
+        "durationMs": 0,
+        "band": "Requires Human Checkpoint"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-08-17T18:57:24.633Z",
+  "cycle": 9,
+  "corpusSize": 12,
+  "tests": {
+    "test1_successPrecision": {
+      "passed": true,
+      "score": "4/4"
+    },
+    "test2_failureRetention": {
+      "passed": true,
+      "score": "3/3"
+    },
+    "test3_noiseSuppression": {
+      "passed": true,
+      "score": "3/3"
+    },
+    "test4_versionDrift": {
+      "passed": true,
+      "activeRetrieved": true
+    },
+    "test5_tokenBudget": {
+      "passed": true,
+      "estimatedTokens": 811,
+      "charCount": 3242
+    },
+    "test6_7_RMPR": {
+      "qwen2.5-coder:latest": {
+        "modelName": "Qwen 2.5 Coder (7.6B)",
+        "baselineRMPR": 50,
+        "cycle9RMPR": 100,
+        "lift": 50
+      },
+      "llama3.1:8b": {
+        "modelName": "LLaMA 3.1 (8.0B)",
+        "baselineRMPR": 100,
+        "cycle9RMPR": 100,
+        "lift": 0
+      }
+    }
+  }
+}

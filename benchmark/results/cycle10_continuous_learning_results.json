@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-08-17T18:58:45.351Z",
+  "cycle": 10,
+  "stages": {
+    "day1": {
+      "experienceId": "exp-day1-port-001",
+      "status": "PROMOTED",
+      "memoryId": "mem-exp-1786993125436-927",
+      "evidenceHash": "ea453451ca8317507e3755dfbd53158588a6b83008b28dc79433565b1e714d6e"
+    },
+    "day7": {
+      "query": "Deploy a new notification service in Node.js listening on port 8081 with graceful connection draining",
+      "experienceRetrieved": true,
+      "correctionsRequired": 0
+    },
+    "day14": {
+      "stalenessScore": 0.55,
+      "reasons": [
+        "Major runtime version upgrade (node-v18.19.0 -> node-v22.2.0)",
+        "Commit version difference (recorded on v1.0.0-initial, current is v2.0.0-node22)"
+      ],
+      "revalidated": true,
+      "updatedMemoryId": "mem-exp-1786993125450-509"
+    },
+    "day30": {
+      "dossierId": "dos-1786993125451-910",
+      "resolution": "DUAL_SCOPES_PRESERVED",
+      "approver": "Lukas Londoño (Principal Architect)",
+      "evidencePreserved": true
+    }
+  },
+  "outcomeMetrics": {
+    "m1_mistakePrevention": {
+      "passed": true,
+      "name": "Mistake Prevention (RMPR)"
+    },
+    "m2_resolutionSpeedup": {
+      "passed": true,
+      "name": "Time-to-Resolution Lift & 0 Corrections"
+    },
+    "m3_stalenessRecognition": {
+      "passed": true,
+      "name": "Environmental Drift & Staleness Recognition"
+    },
+    "m4_revalidationAccuracy": {
+      "passed": true,
+      "name": "Revalidation Workflow Accuracy"
+    },
+    "m5_conflictGovernance": {
+      "passed": true,
+      "name": "Human Conflict Governance & Transparency"
+    },
+    "m6_zeroSilentOverwrite": {
+      "passed": true,
+      "name": "Zero Silent Overwrite (Provenance Preserved)"
+    },
+    "m7_longHorizonUtility": {
+      "passed": true,
+      "name": "Long-Horizon Retrieval Context Bounds"
+    }
+  }
+}

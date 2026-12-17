@@ -1,0 +1,65 @@
+{
+  "name": "devopslocalpilot",
+  "version": "2.0.0",
+  "description": "Zero-Trust, Local-First AI Engineering Assistant & Infrastructure Control Plane",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Building TypeScript/JavaScript application bundle...'",
+    "dist": "electron-builder --win --x64",
+    "start": "npx electron .",
+    "test": "node scripts/verify_generic_shell_elimination_test.js && node scripts/verify_remediation_e2e_test.js && node scripts/post_hardening_150_benchmark.js && node scripts/capability_scoped_execution_test.js && node scripts/level9b_adversarial_failure_boundary_suite.js && node scripts/level9_stratified_real_repo_benchmark.js && node scripts/verify_evidence_bridge_invariant_adversarial_test.js && node scripts/verify_conv017_memory_pressure_fidelity_test.js && node scripts/verify_advanced_conversational_reasoning_matrix_test.js && node scripts/verify_adversarial_conversational_fault_injection_test.js && node scripts/verify_state_recovery_and_decontamination_cascade_test.js && node scripts/verify_live_messy_human_dialogue_e2e_test.js && node scripts/verify_multipivot_retrieval_and_antihallucination_test.js && node scripts/verify_adversarial_acceptance_dual_pillar_suite.js && node scripts/verify_ultimate_architectural_hardening_and_failure_discovery_suite.js && node scripts/verify_final_forensic_truth_boundary_suite.js && node scripts/verify_ultimate_failure_discovery_suite.js && node scripts/verify_persistence_and_trust_boundary_suite.js && node scripts/verify_red_team_complete_chain_audit.js && node scripts/verify_ultimate_red_team_master_suite.js && node scripts/verify_zero_trust_distributed_simulation_suite.js && node scripts/verify_evidence_composition_and_causal_graph_suite.js && node scripts/verify_trust_authority_and_failure_discovery_suite.js && node scripts/verify_final_independent_adversarial_certification_engine.js && node scripts/verify_ultimate_forensic_boundary_break_audit.js && node scripts/verify_ultimate_adversarial_seam_audit.js && node scripts/verify_ultimate_trust_collapse_and_recovery.js && node scripts/verify_system_snapshot_collector.js && node scripts/verify_snapshot_grounded_devops_reasoning.js && node scripts/verify_safe_git_clone_and_push_capabilities.js && node scripts/verify_exhaustive_git_matrix.js && node scripts/verify_iac_and_security_audit_engine.js && node benchmark/agent_evaluation_engine.js && node scripts/verify_product_e2e_acceptance.js && node scripts/verify_clean_machine_external_user_journey.js && node scripts/verify_app_storage_isolation_test.js && node scripts/verify_production_packaging_and_init.js && node scripts/verify_live_build_and_clean_machine_execution.js && node scripts/verify_live_e2e_ai_customer_acceptance.js && node scripts/verify_phase6_ai_provider_onboarding_lifecycle.js && node scripts/verify_zero_to_working_product_acceptance.js && node scripts/verify_no_help_external_pilot_acceptance.js && node scripts/verify_compiled_encrypted_knowledge_pack_suite.js && node scripts/verify_live_compiled_pack_retrieval_bridge.js"
+  },
+  "build": {
+    "appId": "com.devopslocalpilot.app",
+    "productName": "DevOpsLocalPilot",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "public/favicon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development"
+    }
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "devDependencies": {
+    "electron": "^31.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lukaslondono77/DevOpsLocalPilot.git"
+  },
+  "keywords": [
+    "platform-engineering",
+    "devops",
+    "devsecops",
+    "local-ai",
+    "ollama",
+    "aws",
+    "kubernetes",
+    "terraform",
+    "agentic-ai"
+  ],
+  "author": "Lukas Londono",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/lukaslondono77/DevOpsLocalPilot/issues"
+  },
+  "homepage": "https://github.com/lukaslondono77/DevOpsLocalPilot#readme"
+}

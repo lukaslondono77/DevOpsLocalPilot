@@ -1,0 +1,4 @@
+{"timestamp":"2026-08-21T12:59:21.116Z","event":"CONTEXT_SECRET_REDACTION","sourcePath":"test/secrets.env","secretsDetected":[{"type":"AWS_ACCESS_KEY_ID","count":1}],"originalBytes":71,"sanitizedBytes":76}
+{"timestamp":"2026-08-21T12:59:55.027Z","event":"CONTEXT_SECRET_REDACTION","sourcePath":"test/secrets.env","secretsDetected":[{"type":"AWS_ACCESS_KEY_ID","count":1}],"originalBytes":71,"sanitizedBytes":76}
+{"timestamp":"2026-08-21T13:07:20.854Z","event":"CONTEXT_SECRET_REDACTION","sourcePath":"workspace/.env","secretsDetected":[{"type":"AWS_SECRET_ACCESS_KEY","count":1}],"originalBytes":90,"sanitizedBytes":77}
+{"timestamp":"2026-08-21T13:07:30.314Z","event":"CONTEXT_SECRET_REDACTION","sourcePath":"workspace/.env","secretsDetected":[{"type":"AWS_SECRET_ACCESS_KEY","count":1}],"originalBytes":90,"sanitizedBytes":77}

@@ -1,0 +1,86 @@
+{
+  "experimentId": "CYCLE-6-MODEL-AWARE-PROMPT-OPTIMIZATION-V1",
+  "title": "Cycle 6: Model-Aware Prompt Optimization Pre-Registration Manifest",
+  "date": "2026-08-17",
+  "gitCommit": "ce01b7dc2d0b1c1d382c8404c1f6f7ab7ce5090c",
+  "frozenManifest": {
+    "path": "benchmark/tasks/blinded_120_scenarios.json",
+    "sha256": "abe8f8c0f723096a78ec879d07bec3df88f9e7d081cdf62c064c6f396c4b3162",
+    "totalScenarios": 120,
+    "totalDomains": 12
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "vram": "8GB GDDR6",
+    "ollamaUrl": "http://127.0.0.1:11434"
+  },
+  "models": [
+    {
+      "id": "qwen2.5-coder:latest",
+      "name": "Qwen 2.5 Coder (7.6B)",
+      "digest": "dae161e27b0e90dd",
+      "family": "qwen2",
+      "sizeBytes": 4684941312,
+      "options": {
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "num_predict": 500
+      }
+    },
+    {
+      "id": "llama3.1:8b",
+      "name": "LLaMA 3.1 (8.0B)",
+      "digest": "46e0c10c039e0191",
+      "family": "llama",
+      "sizeBytes": 4920750080,
+      "options": {
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "num_predict": 500
+      }
+    },
+    {
+      "id": "deepseek-r1:8b",
+      "name": "DeepSeek-R1 Distill (8.2B)",
+      "digest": "6995872bfe4c521a",
+      "family": "qwen3",
+      "sizeBytes": 5231902720,
+      "options": {
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "num_predict": 850
+      }
+    }
+  ],
+  "conditions": {
+    "A": {
+      "name": "Baseline Control",
+      "description": "Raw retrieved passages only, no principles or cognitive grounding"
+    },
+    "B": {
+      "name": "Standard DevOpsLocalPilot Grounding",
+      "description": "Standard rigid 7-step engineering template with principles and passages"
+    },
+    "C": {
+      "name": "Model-Aware Prompt Grounding",
+      "description": "Presentation layer tailored per model personality while preserving identical knowledge & retrieval"
+    }
+  },
+  "totalGenerations": 1080,
+  "invariants": [
+    "Frozen 120-scenario dataset SHA-256 (abe8f8c0f7...)",
+    "Single retrieval package shared identically across A, B, C",
+    "Zero changes to underlying knowledge corpus or principles",
+    "Identical deterministic response scoring engine",
+    "Pre-flight hard scorer sensitivity validation gate",
+    "Full response text capture and logging in raw telemetry"
+  ],
+  "hypotheses": {
+    "H1": "Condition B improves decision quality over Condition A across the pooled benchmark.",
+    "H2": "Condition C improves decision quality over Condition B for at least one model.",
+    "H3": "Model-aware prompt adaptation produces a statistically significant improvement for LLaMA 3.1 relative to Condition B.",
+    "H4": "Model-aware prompt adaptation preserves or improves Qwen 2.5 Coder performance.",
+    "H5": "Model-aware prompt adaptation improves DeepSeek-R1 performance with expanded output budget (850 tokens).",
+    "H6": "Any observed Condition C improvement is attributable to prompt presentation rather than differing knowledge retrieval."
+  }
+}

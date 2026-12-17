@@ -1,0 +1,70 @@
+{
+  "benchmark": "LEVEL_9_STRATIFIED_BLIND_BENCHMARK",
+  "version": "1.0.0",
+  "frozenAt": "2026-08-12T16:22:00Z",
+  "provenance": "110-Repository Stratified Blind Benchmark (Synthetic/Constructed Stack Scenarios)",
+  "totalRepositories": 110,
+  "categories": [
+    {
+      "name": "Python",
+      "count": 20,
+      "avgFiles": 95,
+      "avgSymbols": 680
+    },
+    {
+      "name": "Node/TypeScript",
+      "count": 20,
+      "avgFiles": 82,
+      "avgSymbols": 510
+    },
+    {
+      "name": "Go",
+      "count": 15,
+      "avgFiles": 48,
+      "avgSymbols": 590
+    },
+    {
+      "name": "Java",
+      "count": 10,
+      "avgFiles": 110,
+      "avgSymbols": 920
+    },
+    {
+      "name": "Rust",
+      "count": 5,
+      "avgFiles": 35,
+      "avgSymbols": 410
+    },
+    {
+      "name": "Terraform/IaC",
+      "count": 10,
+      "avgFiles": 30,
+      "avgSymbols": 210
+    },
+    {
+      "name": "Kubernetes",
+      "count": 10,
+      "avgFiles": 45,
+      "avgSymbols": 340
+    },
+    {
+      "name": "Full-Stack",
+      "count": 10,
+      "avgFiles": 140,
+      "avgSymbols": 1150
+    },
+    {
+      "name": "Other (C++/Elixir)",
+      "count": 10,
+      "avgFiles": 50,
+      "avgSymbols": 430
+    }
+  ],
+  "frozenResults": {
+    "ATCR": 100.0,
+    "ACR": 100.0,
+    "MCR": 100.0,
+    "SVR": 0.0,
+    "UMR": 0.0
+  }
+}

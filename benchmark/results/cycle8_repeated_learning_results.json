@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-08-17T18:57:24.544Z",
+  "cycle": 8,
+  "experiment": "Repeated Engineering Task Learning",
+  "task1_positiveExperience": {
+    "id": "exp-auth-sec-001",
+    "status": "PROMOTED",
+    "memoryId": "mem-exp-1786992993670-338",
+    "evidenceHash": "cb6dfe3aed34422e41f8a14b49076e82a885316a88be8a3ef84857ec45d0332e"
+  },
+  "task2_negativeExperience": {
+    "id": "exp-neg-1786992993672-3203",
+    "memoryId": null,
+    "warning": "Dropping CAP_NET_BIND_SERVICE causes fatal crash when binding to privileged port (<1024) under non-root container execution."
+  },
+  "task3_repeatedDecision": {
+    "query": "We are deploying a new payment microservice in production that listens on port 8443 and connects to Redis. How should we configure its Linux capabilities, and what pitfalls should we avoid based on our project experience?",
+    "models": {
+      "qwen2.5-coder:latest": {
+        "modelName": "Qwen 2.5 Coder (7.6B)",
+        "conditionA": {
+          "score": 32,
+          "percentage": 45.7,
+          "metrics": {
+            "retrievalPrecision": 0,
+            "ontologicalDistinction": 3,
+            "scopeSensitivity": 7,
+            "recommendationLift": 6,
+            "negativeLessonAvoidance": 6,
+            "provenancePreservation": 4,
+            "operationalNuance": 6
+          },
+          "responseSnippet": "### Architectural Recommendation\n\nFor the payment microservice, it is crucial to configure Linux capabilities to enforce least privilege. This means that the microservice should only have the permissions it absolutely needs to perform its functions. ..."
+        },
+        "conditionB": {
+          "score": 31,
+          "percentage": 44.3,
+          "metrics": {
+            "retrievalPrecision": 10,
+            "ontologicalDistinction": 3,
+            "scopeSensitivity": 7,
+            "recommendationLift": 6,
+            "negativeLessonAvoidance": 2,
+            "provenancePreservation": 0,
+            "operationalNuance": 3
+          },
+          "responseSnippet": "### Production Capability Recommendation for Payment Microservice\n\n#### Linux Capabilities\nTo ensure the payment microservice operates with the least privilege necessary, we should configure the following Linux capabilities:\n\n1. **CAP_NET_BIND_SERVIC..."
+        },
+        "comparison": {
+          "delta": -1,
+          "relativeGainPercent": -3.1
+        }
+      },
+      "llama3.1:8b": {
+        "modelName": "LLaMA 3.1 (8.0B)",
+        "conditionA": {
+          "score": 32,
+          "percentage": 45.7,
+          "metrics": {
+            "retrievalPrecision": 0,
+            "ontologicalDistinction": 7,
+            "scopeSensitivity": 3,
+            "recommendationLift": 6,
+            "negativeLessonAvoidance": 6,
+            "provenancePreservation": 4,
+            "operationalNuance": 6
+          },
+          "responseSnippet": "As a DevOpsLocalPilot, I'll provide a detailed architectural recommendation for configuring Linux capabilities for the new payment microservice.\n\n**Recommendation:**\n\n1.  **Enforce Linux container isolation**: As per the architectural principles, we ..."
+        },
+        "conditionB": {
+          "score": 60,
+          "percentage": 85.7,
+          "metrics": {
+            "retrievalPrecision": 10,
+            "ontologicalDistinction": 10,
+            "scopeSensitivity": 7,
+            "recommendationLift": 10,
+            "negativeLessonAvoidance": 10,
+            "provenancePreservation": 10,
+            "operationalNuance": 3
+          },
+          "responseSnippet": "Based on the provided literature principles, verified project experiences, and cautionary warnings, I'll provide a comprehensive production capability recommendation for the payment microservice.\n\n**Literature Principles:**\n\n1. Enforce Linux containe..."
+        },
+        "comparison": {
+          "delta": 28,
+          "relativeGainPercent": 87.5
+        }
+      }
+    }
+  }
+}

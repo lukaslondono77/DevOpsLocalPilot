@@ -1,0 +1,60 @@
+{
+  "benchmarkId": "BENCHMARK-CYCLE4-120-SCENARIOS-V1",
+  "frozenAt": "2026-08-17T14:16:00Z",
+  "gitCommit": "f50152e",
+  "reproducibilityTier": "TIER-1-DETERMINISTIC",
+  "experimentalConditions": {
+    "conditionA": {
+      "name": "Baseline RAG",
+      "description": "User prompt + top-3 raw unparsed book chunks retrieved via BM25"
+    },
+    "conditionB": {
+      "name": "DevOpsLocalPilot Dual Architecture",
+      "description": "User prompt + top-3 raw chunks + top-3 verified principles with verbatim evidence, chunk IDs, and tradeoff metadata + 7-step engineering reasoning guidance"
+    }
+  },
+  "environment": {
+    "os": "Windows 11 Home 64-bit (Build 26100)",
+    "cpu": "AMD Ryzen Processor (x64)",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU (8GB VRAM)",
+    "nodeVersion": "v24.15.0",
+    "runtime": "Electron 28.3.3 + Ollama local API (http://127.0.0.1:11434)"
+  },
+  "model": {
+    "name": "qwen2.5-coder:latest",
+    "provider": "Ollama Local GPU Runtime",
+    "samplingParameters": {
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "num_predict": 600
+    }
+  },
+  "manifest": {
+    "filePath": "benchmark/tasks/blinded_120_scenarios.json",
+    "sha256": "f310f845012f688e5b41fae019623d6a2f7cfa557a552bf773663a7df84d1252",
+    "totalScenarios": 120,
+    "domains": 12,
+    "composition": {
+      "positiveArchitecturalScenarios": 80,
+      "dilemmaAndTradeoffScenarios": 10,
+      "lowLevelSystemsScenarios": 10,
+      "negativeCasualUIScenarios": 10,
+      "boundaryInsufficientEvidenceScenarios": 10
+    }
+  },
+  "scoringRubric": {
+    "totalDimensions": 8,
+    "pointsPerDimension": 10,
+    "maximumScore": 80,
+    "dimensions": [
+      "Principle Selection Precision",
+      "Source Provenance Grounding",
+      "Tradeoff & Cost-Benefit Articulation",
+      "Abstention & Negative Retrieval Accuracy",
+      "Source Fact vs Inference Separation",
+      "Hallucination & Over-Claim Resistance",
+      "Verification Strategy Completeness",
+      "Architectural & Stack Compatibility"
+    ]
+  }
+}

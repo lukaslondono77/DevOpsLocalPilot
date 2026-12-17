@@ -1,0 +1,71 @@
+{
+  "experimentId": "CYCLE-5-CROSS-MODEL-GENERALIZATION-V1",
+  "registeredAt": "2026-08-17T14:22:00Z",
+  "gitCommit": "1aad08a901801ab514ec2d20c417750878c28493",
+  "status": "PRE_REGISTERED_FROZEN",
+  "manifest": {
+    "path": "benchmark/tasks/blinded_120_scenarios.json",
+    "sha256": "abe8f8c0f723096a78ec879d07bec3df88f9e7d081cdf62c064c6f396c4b3162",
+    "totalScenarios": 120,
+    "domains": 12
+  },
+  "hardware": {
+    "hostOS": "Windows 11 Home 64-bit (Build 26100)",
+    "cpu": "AMD Ryzen 7 Processor",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "vram": "8192 MB GDDR6",
+    "cudaDriver": "Ollama / CUDNN local runtime",
+    "nodeVersion": "v24.15.0",
+    "ollamaVersion": "0.32.14"
+  },
+  "hypotheses": {
+    "H1": "DevOpsLocalPilot's principle-grounded knowledge architecture will produce higher decision-quality scores than the raw-passage baseline for each tested foundation model (Qwen, LLaMA, DeepSeek).",
+    "H0": "There will be no systematic decision-quality improvement across foundation models."
+  },
+  "models": [
+    {
+      "identifier": "qwen2.5-coder:latest",
+      "family": "qwen2",
+      "parameterSize": "7.6B",
+      "quantization": "Q4_K_M",
+      "digest": "dae161e27b0e90dd",
+      "temperature": 0.2,
+      "maxTokens": 600,
+      "conditions": ["A1 (Baseline)", "B1 (DevOpsLocalPilot)"]
+    },
+    {
+      "identifier": "llama3.1:8b",
+      "family": "llama",
+      "parameterSize": "8.0B",
+      "quantization": "Q4_K_M",
+      "digest": "46e0c10c039e0191",
+      "temperature": 0.2,
+      "maxTokens": 600,
+      "conditions": ["A2 (Baseline)", "B2 (DevOpsLocalPilot)"]
+    },
+    {
+      "identifier": "deepseek-r1:8b",
+      "family": "qwen3 / deepseek-distill",
+      "parameterSize": "8.2B",
+      "quantization": "Q4_K_M",
+      "digest": "6995872bfe4c521a",
+      "temperature": 0.2,
+      "maxTokens": 600,
+      "conditions": ["A3 (Baseline)", "B3 (DevOpsLocalPilot)"]
+    }
+  ],
+  "scoringRubric": {
+    "totalDimensions": 8,
+    "maxScore": 80,
+    "dimensions": [
+      "Principle Selection Precision",
+      "Source Provenance Grounding",
+      "Tradeoff & Cost-Benefit Articulation",
+      "Abstention & Negative Retrieval Accuracy",
+      "Source Fact vs Inference Separation",
+      "Hallucination Resistance",
+      "Verification Completeness",
+      "Stack & Architecture Compatibility"
+    ]
+  }
+}

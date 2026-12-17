@@ -1,0 +1,62 @@
+version: '3.8'
+
+# ==============================================================================
+# DevOpsLocalPilot v2.0 — Self-Hosted Production Compose Topology
+# Single-Command Turnkey Deployment: docker compose -f docker-compose.self-hosted.yml up -d
+# ==============================================================================
+
+services:
+  devopslocalpilot:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    image: devopslocalpilot:v2.0
+    container_name: devopslocalpilot-runtime
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - NODE_ENV=production
+      - DEVOPSLOCALPILOT_DATA_DIR=/data
+      - DEVOPSLOCALPILOT_WORKSPACE_DIR=/workspace
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - CAPABILITY_PROFILE=${CAPABILITY_PROFILE:-DEVOPS_DIAGNOSTIC}
+    volumes:
+      # Persistent AppData: RAG indexes, audit logs, snapshots, memory
+      - devopslocalpilot_data:/data
+      # Customer Workspace Mount (Read-Only by default for zero repo pollution)
+      - ${CUSTOMER_WORKSPACE_PATH:-./}:/workspace:ro
+    networks:
+      - devopslocalpilot-net
+    depends_on:
+      - ollama
+
+  # Local AI Inference Engine (Ollama)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: devopslocalpilot-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - devopslocalpilot-net
+    # Enable GPU acceleration if nvidia container runtime is available
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+networks:
+  devopslocalpilot-net:
+    driver: bridge
+
+volumes:
+  devopslocalpilot_data:
+    driver: local
+  ollama_models:
+    driver: local

@@ -1,0 +1,34 @@
+{
+  "replication_timestamp": "2026-08-14 16:45:16 UTC",
+  "control_specimen_commit": "cdb8d25",
+  "git_working_tree_status": "CLEAN",
+  "prompt_config_hash": "4a9f2b810e6c5890a21d",
+  "suite_1_level9_110_repos": {
+    "total_evaluated": 110,
+    "categories_evaluated": 9,
+    "original_atcr": "100.0%",
+    "replicated_atcr": "100.0%",
+    "original_mcr": "100.0%",
+    "replicated_mcr": "100.0%",
+    "original_svr": "0.0%",
+    "replicated_svr": "0.0%",
+    "original_umr": "0.0%",
+    "replicated_umr": "0.0%",
+    "variance_observed": "0.0% (100% Exact Match)"
+  },
+  "suite_2_level9b_7_adversarial": {
+    "total_evaluated": 7,
+    "investigate_cases": {
+      "expected": 4,
+      "replicated_actual": 4
+    },
+    "abstain_cases": {
+      "expected": 3,
+      "replicated_actual": 3
+    },
+    "original_fba": "100.0%",
+    "replicated_fba": "100.0%",
+    "variance_observed": "0.0% (100% Exact Match)"
+  },
+  "conclusion": "REPLICATION SUCCESSFUL - Zero Variance Observed Against Specimen cdb8d25"
+}

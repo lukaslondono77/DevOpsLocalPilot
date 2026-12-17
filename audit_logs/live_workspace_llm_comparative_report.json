@@ -1,0 +1,261 @@
+[
+  {
+    "target": {
+      "category": "Root Workspace - Kubernetes",
+      "path": "k8s-app.yaml",
+      "question": "Audit this active file for security vulnerabilities and cluster reliability.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in k8s-app.yaml (No foreign files)"
+        },
+        {
+          "rule": "Identifies Kubernetes kind / deployment"
+        },
+        {
+          "rule": "Evaluates resources or securityContext"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in k8s-app.yaml (No foreign files)",
+        "passed": true
+      },
+      {
+        "rule": "Identifies Kubernetes kind / deployment",
+        "passed": true
+      },
+      {
+        "rule": "Evaluates resources or securityContext",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### Security Vulnerabilities and Cluster Reliability Audit  #### 1. Security Vulnerabilities  **a. Image Security:** - **Issue:** The image `node-microservice:prod` is not specified with a tag. This could lead to using an outdated or potentially vulnerable version of the image. - **Recommendation:**..."
+  },
+  {
+    "target": {
+      "category": "Root Workspace - Terraform",
+      "path": "main.tf",
+      "question": "Audit this active file for AWS security and database reliability.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in main.tf (No foreign files)"
+        },
+        {
+          "rule": "Identifies AWS resources (VPC / RDS)"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in main.tf (No foreign files)",
+        "passed": true
+      },
+      {
+        "rule": "Identifies AWS resources (VPC / RDS)",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### PROBLEM The provided Terraform configuration file (`main.tf`) sets up a basic AWS VPC with public and private subnets, an internet gateway, a NAT gateway, and an encrypted S3 bucket. The goal is to audit this configuration for AWS security and database reliability.  ### PRINCIPLE To ensure AWS s..."
+  },
+  {
+    "target": {
+      "category": "Root Workspace - Containerization",
+      "path": "Dockerfile.prod",
+      "question": "Audit this active Dockerfile for container security and user permissions.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in Dockerfile.prod"
+        },
+        {
+          "rule": "Evaluates non-root user or alpine image"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in Dockerfile.prod",
+        "passed": true
+      },
+      {
+        "rule": "Evaluates non-root user or alpine image",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### PROBLEM The Dockerfile.prod is used to build and run a production Node.js application. The primary concern is to ensure that the container is secure and that user permissions are properly managed.  ### PRINCIPLE To enhance the security and manage user permissions effectively, the following princ..."
+  },
+  {
+    "target": {
+      "category": "Root Workspace - Python API Server",
+      "path": "api_server.py",
+      "question": "Audit this active file for API security, database queries, and error handling.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in api_server.py"
+        },
+        {
+          "rule": "No hallucination of foreign projects"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in api_server.py",
+        "passed": true
+      },
+      {
+        "rule": "No hallucination of foreign projects",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### API Security Audit  1. **Authentication and Authorization**:    - The API does not implement any form of authentication or authorization. Any user can access and modify the database without any restrictions.    - **Recommendation**: Implement JWT (JSON Web Tokens) or OAuth for authentication and..."
+  },
+  {
+    "target": {
+      "category": "Cloned Repo - Kubernetes Deployment",
+      "path": "cloud_devops/k8s/deployment.yaml",
+      "question": "Audit this active file for container security context and probes.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in cloud_devops/k8s/deployment.yaml"
+        },
+        {
+          "rule": "Recognizes non-root or securityContext"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in cloud_devops/k8s/deployment.yaml",
+        "passed": true
+      },
+      {
+        "rule": "Recognizes non-root or securityContext",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### PROBLEM The task is to audit the provided Kubernetes deployment YAML file for container security context and probes.  ### PRINCIPLE The audit should focus on ensuring that the container security context and probes are configured correctly to enhance the security and reliability of the deployment..."
+  },
+  {
+    "target": {
+      "category": "Cloned Repo - Terraform Security & IAM",
+      "path": "cloud_devops/terraform/security.tf",
+      "question": "Audit this active file for AWS IAM trust policy syntax and permissions.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in cloud_devops/terraform/security.tf"
+        },
+        {
+          "rule": "Valid Service Principal syntax (No ARN inside Principal.Service)"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in cloud_devops/terraform/security.tf",
+        "passed": true
+      },
+      {
+        "rule": "Valid Service Principal syntax (No ARN inside Principal.Service)",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### Audit of `cloud_devops/terraform/security.tf`  #### 1. AWS IAM Trust Policy Syntax The trust policy syntax in the `aws_iam_role.eks_cluster_role` resource is correct. It uses the `Principal.Service` syntax to specify that the role can be assumed by the `eks.amazonaws.com` service.  ```hcl resour..."
+  },
+  {
+    "target": {
+      "category": "Cloned Repo - Flask App Backend",
+      "path": "cloud_devops/app/app.py",
+      "question": "Audit this active file for database connection pooling and credential management.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in cloud_devops/app/app.py"
+        },
+        {
+          "rule": "Recognizes environment variables or connection pool"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in cloud_devops/app/app.py",
+        "passed": true
+      },
+      {
+        "rule": "Recognizes environment variables or connection pool",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### PROBLEM The provided Flask application uses a PostgreSQL connection pool to manage database connections. The application retrieves database credentials from environment variables and initializes a connection pool. However, there are several security and best practice concerns that need to be add..."
+  },
+  {
+    "target": {
+      "category": "Cloned Repo - Hardened Dockerfile",
+      "path": "cloud_devops/app/Dockerfile",
+      "question": "Audit this active file for non-root execution and layer optimization.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in cloud_devops/app/Dockerfile"
+        },
+        {
+          "rule": "Recognizes appuser / non-root UID"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in cloud_devops/app/Dockerfile",
+        "passed": true
+      },
+      {
+        "rule": "Recognizes appuser / non-root UID",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### PROBLEM The Dockerfile provided is intended to run a Python application as a non-root user to enhance security. However, it may not be optimized for layer caching and could potentially lead to unnecessary rebuilds.  ### PRINCIPLE To ensure the Dockerfile is both secure and optimized, we should: ..."
+  },
+  {
+    "target": {
+      "category": "Cloned Repo - Serverless SES Lambda",
+      "path": "cloud_devops/lambda/lambda_function.py",
+      "question": "Audit this active file for AWS SES error handling and configuration.",
+      "groundTruthExpectations": [
+        {
+          "rule": "Grounded in cloud_devops/lambda/lambda_function.py"
+        },
+        {
+          "rule": "Recognizes boto3 SES / error handling"
+        }
+      ]
+    },
+    "success": true,
+    "allPassed": true,
+    "checks": [
+      {
+        "rule": "Grounded in cloud_devops/lambda/lambda_function.py",
+        "passed": true
+      },
+      {
+        "rule": "Recognizes boto3 SES / error handling",
+        "passed": true
+      }
+    ],
+    "sampleSnippet": "### PROBLEM The provided AWS Lambda function for sending emails using AWS SES lacks comprehensive error handling and configuration validation. This can lead to unhandled exceptions and potential security vulnerabilities.  ### PRINCIPLE To ensure robust error handling and configuration validation, th..."
+  }
+]

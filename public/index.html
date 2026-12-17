@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOpsLocalPilot</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Mermaid.js for architecture diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar: Controls, Model & Files -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-microchip-ai brand-icon"></i>
+        <h2>DevOpsLocalPilot</h2>
+      </div>
+
+      <!-- New Conversation Action -->
+      <div class="sidebar-new-chat-wrapper">
+        <button id="new-chat-btn" class="new-chat-btn">
+          <i class="fa-solid fa-plus"></i> New Conversation
+        </button>
+      </div>
+
+      <!-- Conversation History Section -->
+      <div class="sidebar-section collapsed" id="section-history">
+        <div class="sidebar-section-header" data-toggle="section-history">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Conversation History</h3>
+          <i class="fa-solid fa-chevron-down section-chevron"></i>
+        </div>
+        <div class="sidebar-section-content">
+          <div class="sessions-list" id="sessions-list-container">
+            <!-- Saved sessions rendered dynamically -->
+            <div class="tree-loading" style="font-size: 11px;"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading history...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div class="sidebar-section collapsed" id="section-config">
+        <div class="sidebar-section-header" data-toggle="section-config">
+          <h3><i class="fa-solid fa-sliders"></i> Configuration</h3>
+          <i class="fa-solid fa-chevron-down section-chevron"></i>
+        </div>
+        <div class="sidebar-section-content">
+          <div class="form-group">
+            <label>AI Provider</label>
+            <select id="provider-select">
+              <option value="ollama">Local Ollama</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ollama Endpoint</label>
+            <div class="input-with-btn">
+              <input type="text" id="ollama-url" value="http://localhost:11434">
+              <button id="refresh-models-btn" title="Refresh local models"><i class="fa-solid fa-rotate"></i></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Select Model</label>
+            <select id="model-select">
+              <option value="">Scanning Ollama...</option>
+            </select>
+            <div id="recommendation-badge-container" style="margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); font-size: 11px;">
+              <div id="recommendation-status" style="display: flex; align-items: center; justify-content: space-between;">
+                <span id="recommendation-status-text" style="color: var(--color-success); font-weight: 600;">
+                  <i class="fa-solid fa-circle-check"></i> Recommended for this persona
+                </span>
+                <button id="use-recommended-btn" style="display: none; padding: 2px 6px; font-size: 10px; border-radius: 4px; background: var(--color-primary); color: white; border: none; cursor: pointer;">
+                  Use Recommended
+                </button>
+              </div>
+              <div id="recommendation-reason" style="margin-top: 4px; color: var(--text-muted); line-height: 1.3;">
+                Best benchmark performance for structured Architecture IR output.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Role Presets -->
+      <div class="sidebar-section collapsed" id="section-persona">
+        <div class="sidebar-section-header" data-toggle="section-persona">
+          <h3><i class="fa-solid fa-user-gear"></i> Agent Persona</h3>
+          <i class="fa-solid fa-chevron-down section-chevron"></i>
+        </div>
+        <div class="sidebar-section-content">
+          <div class="role-grid">
+            <button class="role-btn active" data-role="architect">
+              <i class="fa-solid fa-diagram-project" style="color: #38bdf8;"></i>
+              <span>Solutions Architect</span>
+            </button>
+            <button class="role-btn" data-role="devops">
+              <i class="fa-brands fa-docker" style="color: #c084fc;"></i>
+              <span>DevOps Engineer</span>
+            </button>
+            <button class="role-btn" data-role="developer">
+              <i class="fa-solid fa-code" style="color: #4ade80;"></i>
+              <span>Dev Developer</span>
+            </button>
+            <button class="role-btn" data-role="general">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: #fbbf24;"></i>
+              <span>General Agent</span>
+            </button>
+            <button class="role-btn" data-role="estimator">
+              <i class="fa-solid fa-calculator" style="color: #f43f5e;"></i>
+              <span>IT Estimator (FinOps)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local AI Memory Section (RAG) -->
+      <div class="sidebar-section collapsed" id="section-memory">
+        <div class="sidebar-section-header" data-toggle="section-memory">
+          <h3 style="margin:0;"><i class="fa-solid fa-brain" style="color: #a855f7;"></i> Local AI Memory</h3>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button id="add-memory-btn" class="workspace-action-btn" style="padding: 2px 6px; font-size: 11px;" title="Add Learned Fact Manually" onclick="event.stopPropagation();"><i class="fa-solid fa-plus"></i> Fact</button>
+            <i class="fa-solid fa-chevron-down section-chevron"></i>
+          </div>
+        </div>
+        <div class="sidebar-section-content">
+          <div class="session-history-list" id="memory-list-container" style="max-height: 120px; overflow-y: auto;">
+            <div class="tree-loading" style="font-size: 11px;"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading memory...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curated Knowledge Review Center Section -->
+      <div class="sidebar-section collapsed" id="section-knowledge">
+        <div class="sidebar-section-header" data-toggle="section-knowledge">
+          <h3 style="margin:0;"><i class="fa-solid fa-book-bookmark" style="color: #38bdf8;"></i> Knowledge Review</h3>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button id="knowledge-modal-btn" class="workspace-action-btn" style="padding: 2px 6px; font-size: 11px;" title="Open Knowledge Review Center" onclick="event.stopPropagation();"><i class="fa-solid fa-layer-group"></i> Review</button>
+            <i class="fa-solid fa-chevron-down section-chevron"></i>
+          </div>
+        </div>
+        <div class="sidebar-section-content">
+          <div id="curated-knowledge-summary-badge" style="display: flex; gap: 6px; font-size: 10px; margin-bottom: 6px;">
+            <span style="background: rgba(56,189,248,0.15); color:#38bdf8; padding: 2px 6px; border-radius: 4px; font-weight:600;"><i class="fa-solid fa-circle-check"></i> <span id="stat-approved-count">0</span> Approved</span>
+            <span style="background: rgba(251,191,36,0.15); color:#fbbf24; padding: 2px 6px; border-radius: 4px; font-weight:600;"><i class="fa-solid fa-hourglass-half"></i> <span id="stat-candidate-count">0</span> Pending</span>
+            <span style="background: rgba(244,63,94,0.15); color:#f43f5e; padding: 2px 6px; border-radius: 4px; font-weight:600;"><i class="fa-solid fa-triangle-exclamation"></i> <span id="stat-conflict-count">0</span> Conflicts</span>
+          </div>
+          <div class="session-history-list" id="curated-knowledge-mini-list" style="max-height: 100px; overflow-y: auto;">
+            <div class="tree-loading" style="font-size: 11px;"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading knowledge...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Knowledge Watcher Status -->
+      <div class="sidebar-section collapsed" id="knowledge-watcher-section" style="padding: 8px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.12);">
+        <div class="sidebar-section-header" data-toggle="knowledge-watcher-section">
+          <h3 style="margin:0; font-size: 12px;"><i class="fa-solid fa-satellite-dish" style="color: #10b981;"></i> Knowledge Watcher</h3>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span id="watcher-status-badge" style="font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; background: rgba(16,185,129,0.15); color: #10b981;">● Idle</span>
+            <i class="fa-solid fa-chevron-down section-chevron"></i>
+          </div>
+        </div>
+        <div class="sidebar-section-content">
+          <div id="watcher-status-details" style="font-size: 10px; color: #94a3b8; line-height: 1.6; margin-top: 4px;">
+            <div>Index: <span id="watcher-index-version" style="color: #e2e8f0;">—</span> | Sources: <span id="watcher-source-count" style="color: #e2e8f0;">—</span> | Chunks: <span id="watcher-chunk-count" style="color: #e2e8f0;">—</span></div>
+            <div>Last update: <span id="watcher-last-update" style="color: #e2e8f0;">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Directory (Expanded by default with Maximize toggle) -->
+      <div class="sidebar-section flex-grow" id="workspace-files-section">
+        <div class="sidebar-section-header" id="workspace-section-header" data-toggle="workspace-files-section" style="padding: 2px 0;">
+          <h3 style="margin:0;"><i class="fa-solid fa-folder-open" style="color: #38bdf8;"></i> Workspace Files</h3>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button id="toggle-expand-workspace-btn" class="workspace-action-btn" style="padding: 2px 6px; font-size: 11px;" title="Maximize / Restore Workspace Tree (Expanded View)">
+              <i class="fa-solid fa-up-right-and-down-left-from-center" id="workspace-expand-icon"></i> Maximize
+            </button>
+            <i class="fa-solid fa-chevron-down section-chevron"></i>
+          </div>
+        </div>
+        <div class="sidebar-section-content file-tree" id="file-tree-container" style="flex-grow: 1; overflow-y: auto;">
+          <!-- Populated dynamically -->
+          <div class="tree-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading workspace...</div>
+        </div>
+      </div>
+    </aside>
+    <div class="resizer" id="resizer-left"></div>
+
+    <!-- Center Panel: AI Chat Stream -->
+    <main class="chat-panel">
+      <header class="panel-header">
+        <div class="header-left">
+          <div class="status-indicator">
+            <span class="pulse-dot green"></span>
+            <span id="active-persona-title">Solutions Architect Mode</span>
+          </div>
+          <div class="privacy-badge">
+            <i class="fa-solid fa-shield-halved"></i> 100% Offline | Local AI
+          </div>
+          <button id="start-voice-call-btn" class="voice-call-launch-btn" title="Start Hands-Free Live Voice Conversation (ChatGPT Style)">
+            <i class="fa-solid fa-headphones"></i> <span>Live Voice Call</span>
+          </button>
+        </div>
+        <button id="clear-chat-btn" title="Reset Conversation"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      </header>
+
+      <div class="chat-history" id="chat-history">
+        <!-- Welcome Message -->
+        <div class="chat-message assistant">
+          <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+          <div class="message-content">
+            <p>Welcome! I'm your local offline AI partner. Select a persona on the left to begin:</p>
+            <ul>
+              <li><strong>Solutions Architect</strong>: Designs system architectures, cloud structures, and exports dynamic <strong>Mermaid.js</strong> diagrams.</li>
+              <li><strong>DevOps Engineer</strong>: Generates Dockerfiles, Terraform scripts, and helps run and evaluate CLI commands.</li>
+              <li><strong>Dev Developer</strong>: Helps write code, audits syntax, translates languages, and writes tests.</li>
+              <li><strong>General Agent</strong>: Non-technical desktop partner. Opens apps, organizes files, writes reports, and executes PC tasks in simple language.</li>
+            </ul>
+            <p class="notice"><i class="fa-solid fa-info-circle"></i> Make sure Ollama is running on your machine and you have models pulled (e.g., <code>ollama pull llama3</code> or <code>ollama pull qwen2.5-coder</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <!-- Selected File Banner -->
+        <div class="selected-file-banner" id="active-file-banner" style="display: none;">
+          <span>Active context: <strong id="active-file-name">filename.js</strong></span>
+          <button id="remove-file-context-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Modern Rounded Prompt Bar Container -->
+        <div class="prompt-bar-container">
+          <textarea id="chat-input" placeholder="Ask anything, @ to mention, / for actions..."></textarea>
+          
+          <div class="prompt-controls-row">
+            <div class="prompt-pills-left">
+              <button class="pill-btn" id="attach-btn" title="Attach active context file">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <button class="pill-btn" id="cloud-pill-btn" title="Switch Cloud / K8s Environment Context">
+                <i class="fa-solid fa-cloud" style="color: #a855f7;"></i> <span id="current-cloud-label">Cloud: AWS</span> <i class="fa-solid fa-chevron-down pill-arrow"></i>
+              </button>
+              <button class="pill-btn" id="web-search-pill-btn" title="Live Web Search & Web Reader">
+                <i class="fa-solid fa-globe" style="color: #38bdf8;"></i> <span>Web Search</span>
+              </button>
+              <button class="pill-btn" id="worktree-pill-btn" title="Git Worktree Manager">
+                <i class="fa-solid fa-code-branch"></i> <span id="current-worktree-label">Worktree: main</span> <i class="fa-solid fa-chevron-down pill-arrow"></i>
+              </button>
+              <button class="pill-btn" id="model-pill-btn" title="Inline Model Switcher">
+                <i class="fa-solid fa-microchip"></i> <span id="current-model-label">qwen2.5-coder</span> <i class="fa-solid fa-chevron-down pill-arrow"></i>
+              </button>
+            </div>
+            
+            <div class="prompt-actions-right">
+              <button id="voice-speaker-btn" class="icon-btn voice-speaker-btn active" title="Toggle Voice Response Output (Speaking On/Off)">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+              <button id="voice-autodispatch-btn" class="icon-btn voice-autodispatch-btn" title="Toggle Voice Auto-Dispatch (Auto-Send On/Off)">
+                <i class="fa-solid fa-bolt"></i>
+              </button>
+              <button id="mic-btn" class="mic-btn" title="Push-to-Talk or Click-to-Dictate (Untrusted Voice Input)">
+                <i class="fa-solid fa-microphone"></i>
+                <span class="mic-pulse-ring"></span>
+              </button>
+              <button id="send-btn" class="glow-btn" title="Send message">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="resizer" id="resizer-right"></div>
+
+    <!-- Right Panel: Visual Workspace Tab & Terminal -->
+    <section class="workspace-panel">
+      <header class="tabs-header">
+        <button class="tab-btn active" data-tab="code-preview-tab">
+          <i class="fa-solid fa-file-code"></i> Code Preview
+        </button>
+        <button class="tab-btn" data-tab="diagram-tab">
+          <i class="fa-solid fa-diagram-project"></i> Diagram View
+        </button>
+        <button class="tab-btn" data-tab="console-tab">
+          <i class="fa-solid fa-terminal"></i> DevOps Console
+        </button>
+        <button class="tab-btn" data-tab="telemetry-tab">
+          <i class="fa-solid fa-gauge-high"></i> Telemetry & Governance
+        </button>
+      </header>
+
+      <div class="tab-content-container">
+        
+        <!-- Code Preview Tab -->
+        <div class="tab-content active" id="code-preview-tab">
+          <div class="preview-actions">
+            <span class="preview-filepath" id="preview-filepath">No file open</span>
+            <div class="preview-btns">
+              <button id="save-file-btn" class="workspace-action-btn" disabled>
+                <i class="fa-solid fa-floppy-disk"></i> Save to Workspace
+              </button>
+            </div>
+          </div>
+          <div class="code-editor-container">
+            <textarea id="code-preview-body" class="language-code-editor" spellcheck="false" placeholder="Select a workspace file or click 'Load Preview' on generated code to edit here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Diagram View Tab -->
+        <div class="tab-content" id="diagram-tab">
+          <div class="diagram-toolbar">
+            <span>Visual System Architecture</span>
+            <div class="diagram-btn-group">
+              <div class="zoom-controls">
+                <button id="zoom-out-btn" class="workspace-action-btn zoom-btn" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                <span id="zoom-level-label" class="zoom-label">100%</span>
+                <button id="zoom-in-btn" class="workspace-action-btn zoom-btn" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                <button id="zoom-reset-btn" class="workspace-action-btn zoom-btn" title="Reset Zoom"><i class="fa-solid fa-expand"></i></button>
+              </div>
+              <button id="export-svg-btn" class="workspace-action-btn" title="Export as SVG image"><i class="fa-solid fa-download"></i> SVG</button>
+              <button id="export-png-btn" class="workspace-action-btn" title="Export as PNG image"><i class="fa-solid fa-file-image"></i> PNG</button>
+              <button id="render-diagram-btn" class="workspace-action-btn" title="Re-compile diagram"><i class="fa-solid fa-arrows-rotate"></i> Re-render</button>
+            </div>
+          </div>
+          <!-- Quick Diagram Type Shortcuts -->
+          <div class="diagram-quick-bar">
+            <span class="quick-bar-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Generate:</span>
+            <button class="quick-diagram-btn" data-diagram="flowchart" title="Standard system flowchart">
+              <i class="fa-solid fa-sitemap"></i> Flowchart
+            </button>
+            <button class="quick-diagram-btn" data-diagram="c4" title="C4 Architecture - Industry standard zoom-level model">
+              <i class="fa-solid fa-layer-group"></i> C4 Architecture
+            </button>
+            <button class="quick-diagram-btn" data-diagram="erd" title="Entity Relationship Diagram for database schemas">
+              <i class="fa-solid fa-table"></i> ERD Database
+            </button>
+            <button class="quick-diagram-btn" data-diagram="infrastructure" title="Cloud Infrastructure diagram (AWS/GCP/Azure)">
+              <i class="fa-brands fa-aws"></i> Infrastructure
+            </button>
+            <button class="quick-diagram-btn" data-diagram="sequence" title="Sequence diagram for API or service interactions">
+              <i class="fa-solid fa-timeline"></i> Sequence
+            </button>
+            <button class="quick-diagram-btn" data-diagram="mindmap" title="Mind map for brainstorming">
+              <i class="fa-solid fa-brain"></i> Mind Map
+            </button>
+          </div>
+          <div class="diagram-render-area" id="diagram-render-area">
+            <div class="empty-state">
+              <i class="fa-solid fa-sitemap"></i>
+              <p>No diagrams generated yet.</p>
+              <span class="tip">Click a Quick Generate button above, or ask the AI to draw any diagram type.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DevOps Console Tab -->
+        <div class="tab-content" id="console-tab">
+          <div class="console-toolbar">
+            <span>Local Shell Output & DevSecOps Suite</span>
+            <div>
+              <button id="stop-console-btn" class="workspace-action-btn" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.4); margin-right: 6px;"><i class="fa-solid fa-square"></i> Stop Process</button>
+              <button id="clear-console-btn" class="workspace-action-btn"><i class="fa-solid fa-circle-minus"></i> Clear</button>
+            </div>
+          </div>
+          <!-- DevSecOps & Cloud Quick Action Presets Bar -->
+          <div class="diagram-quick-bar" style="margin-bottom: 8px; border-radius: 6px;">
+            <span class="quick-bar-label"><i class="fa-solid fa-shield-halved" style="color: #a855f7;"></i> Presets:</span>
+            <button class="quick-action-btn" data-cmd="aws sts get-caller-identity" title="Check AWS Authentication & Identity">
+              <i class="fa-brands fa-aws" style="color: #f97316;"></i> AWS Identity
+            </button>
+            <button class="quick-action-btn" data-cmd="kubectl get pods -A" title="Get all Kubernetes Pod Statuses">
+              <i class="fa-solid fa-dharmachakra" style="color: #38bdf8;"></i> K8s Pods
+            </button>
+            <button class="quick-action-btn" data-cmd="trivy fs . 2>/dev/null || npm audit 2>/dev/null || python3 sys_audit.py" title="Run DevSecOps Vulnerability Scan">
+              <i class="fa-solid fa-user-shield" style="color: #10b981;"></i> Security Scan
+            </button>
+            <button class="quick-action-btn" data-cmd="terraform plan" title="Run Terraform Infrastructure Plan">
+              <i class="fa-solid fa-cubes" style="color: #a855f7;"></i> Terraform Plan
+            </button>
+            <button class="quick-action-btn" id="multi-agent-estimate-btn" title="Run 5-Agent Multi-Agent Collaboration Project Estimator">
+              <i class="fa-solid fa-users-gear" style="color: #f43f5e;"></i> 🤖 5-Agent IT Estimate
+            </button>
+          </div>
+          <div class="console-body" id="console-body">
+            <div class="terminal-line system-line">[System Info] Console ready. Commands will execute in process.cwd():</div>
+            <div class="terminal-line path-line" id="console-cwd"></div>
+          </div>
+          <!-- Interactive Terminal CLI Command Input Bar -->
+          <div class="console-input-bar" style="display: flex; gap: 8px; margin-top: 8px; align-items: center; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 12px;">
+            <span style="color: #a855f7; font-family: monospace; font-weight: bold; font-size: 13px; white-space: nowrap;"><i class="fa-solid fa-terminal"></i> lukas@pilot:~$</span>
+            <input type="text" id="console-cmd-input" placeholder="Type any CLI command (e.g. ls -la, python3 script.py, git status) and press Enter..." style="flex: 1; background: transparent; border: none; outline: none; color: #f8fafc; font-family: monospace; font-size: 13px;">
+            <button id="console-cmd-submit-btn" class="quick-action-btn" style="background: var(--color-primary, #6366f1); color: #fff; border: none; font-weight: 600; padding: 6px 14px; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-play"></i> Run</button>
+          </div>
+        </div>
+
+        <!-- Telemetry & Conflict Governance Tab (Task #2) -->
+        <div class="tab-content" id="telemetry-tab" style="overflow-y: auto; padding: 16px; color: #f8fafc; height: 100%; box-sizing: border-box;">
+          <div class="telemetry-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-gauge-high" style="color: #6366f1;"></i> Deep Telemetry & Governance
+            </h3>
+            <button id="refresh-telemetry-btn" class="quick-action-btn" style="padding: 4px 10px; font-size: 12px; cursor: pointer;">
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh
+            </button>
+          </div>
+
+          <!-- Live Hardware & VRAM Status Grid -->
+          <div class="telemetry-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;">
+            <div class="telemetry-card" style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+              <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;"><i class="fa-solid fa-microchip"></i> GPU VRAM (RTX)</div>
+              <div id="telemetry-vram" style="font-size: 14px; font-weight: bold; color: #38bdf8;">Checking...</div>
+              <div id="telemetry-gpu-name" style="font-size: 10px; color: #64748b; margin-top: 2px;">-</div>
+            </div>
+            <div class="telemetry-card" style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+              <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;"><i class="fa-solid fa-memory"></i> Host Memory</div>
+              <div id="telemetry-host-ram" style="font-size: 14px; font-weight: bold; color: #10b981;">Checking...</div>
+              <div id="telemetry-proc-rss" style="font-size: 10px; color: #64748b; margin-top: 2px;">-</div>
+            </div>
+            <div class="telemetry-card" style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+              <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;"><i class="fa-solid fa-brain"></i> Ollama & Whisper</div>
+              <div id="telemetry-services" style="font-size: 14px; font-weight: bold; color: #a855f7;">Checking...</div>
+              <div id="telemetry-whisper-status" style="font-size: 10px; color: #64748b; margin-top: 2px;">-</div>
+            </div>
+            <div class="telemetry-card" style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+              <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;"><i class="fa-solid fa-database"></i> Curated Epistemic Store</div>
+              <div id="telemetry-curated" style="font-size: 14px; font-weight: bold; color: #f59e0b;">Checking...</div>
+              <div id="telemetry-conflicts-count" style="font-size: 10px; color: #64748b; margin-top: 2px;">-</div>
+            </div>
+          </div>
+
+          <!-- Container Real-Time Log Streamer Section -->
+          <div style="margin-bottom: 16px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #cbd5e1;"><i class="fa-brands fa-docker"></i> Container Health & Live Log Streamer</h4>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="docker-container-input" placeholder="Container Name / ID..." style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 4px; padding: 3px 8px; font-size: 11px; color: #fff; width: 140px;">
+                <button id="stream-docker-logs-btn" class="quick-action-btn" style="padding: 3px 8px; font-size: 11px; cursor: pointer;"><i class="fa-solid fa-terminal"></i> Tail Logs</button>
+              </div>
+            </div>
+            <pre id="docker-log-viewer" style="margin: 0; background: #020617; border: 1px solid rgba(255,255,255,0.05); border-radius: 4px; padding: 8px; font-size: 11px; font-family: monospace; color: #94a3b8; max-height: 140px; overflow-y: auto; white-space: pre-wrap;">Ready to stream logs via discrete execFile argument vector...</pre>
+          </div>
+
+          <!-- Human Conflict Dossier Governance Explorer -->
+          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #cbd5e1;"><i class="fa-solid fa-scale-balanced" style="color: #f59e0b;"></i> Human Conflict Dossier Governance</h4>
+              <span style="font-size: 11px; color: #94a3b8;">Epistemic Dual-Scope Resolution</span>
+            </div>
+            <div id="conflict-dossiers-container" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-size: 11px; color: #64748b;"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading conflict dossiers...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Worktree Manager Modal -->
+  <div class="modal-overlay" id="worktree-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-code-branch"></i> Git Worktree Manager</h3>
+        <button class="modal-close-btn" id="close-worktree-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Worktrees allow you to work on multiple Git branches in parallel folders sharing the same repository history.</p>
+        
+        <div class="worktree-section">
+          <h4>Active Worktrees</h4>
+          <div class="worktree-list" id="worktree-list-container">
+            <div class="tree-loading" style="font-size: 11px;"><i class="fa-solid fa-circle-notch fa-spin"></i> Scanning worktrees...</div>
+          </div>
+        </div>
+
+        <div class="worktree-section" style="margin-top: 16px;">
+          <h4>Create New Worktree</h4>
+          <div class="form-group">
+            <label>Target Directory Path</label>
+            <input type="text" id="new-worktree-path" placeholder="../feature-branch-name">
+          </div>
+          <div class="form-group">
+            <label>Branch Name (Optional)</label>
+            <input type="text" id="new-worktree-branch" placeholder="feature-branch-name">
+          </div>
+          <button id="create-worktree-btn" class="glow-btn" style="margin-top: 8px; width: 100%;">
+            <i class="fa-solid fa-plus"></i> Create Worktree
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Client Logic -->
+  <!-- Knowledge Review Center Modal -->
+  <div class="modal-overlay" id="knowledge-review-modal" style="display: none;">
+    <div class="modal-card" style="max-width: 800px; width: 90%;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-book-bookmark" style="color: #38bdf8;"></i> Local Knowledge Review Center</h3>
+        <button class="modal-close-btn" id="close-knowledge-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Review candidates, verified facts, and resolve knowledge conflicts before promoting them to persistent AI inference memory.</p>
+        
+        <div class="role-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 12px;">
+          <button class="role-btn active" id="tab-knowledge-all" data-tab="all">
+            <i class="fa-solid fa-layer-group"></i> <span>All</span>
+          </button>
+          <button class="role-btn" id="tab-knowledge-candidates" data-tab="candidate">
+            <i class="fa-solid fa-hourglass-half" style="color:#fbbf24;"></i> <span>Candidates</span>
+          </button>
+          <button class="role-btn" id="tab-knowledge-approved" data-tab="approved">
+            <i class="fa-solid fa-circle-check" style="color:#38bdf8;"></i> <span>Approved</span>
+          </button>
+          <button class="role-btn" id="tab-knowledge-verified" data-tab="verified">
+            <i class="fa-solid fa-certificate" style="color:#4ade80;"></i> <span>Verified</span>
+          </button>
+          <button class="role-btn" id="tab-knowledge-conflicts" data-tab="conflict">
+            <i class="fa-solid fa-triangle-exclamation" style="color:#f43f5e;"></i> <span>Conflicts</span>
+          </button>
+        </div>
+
+        <div id="knowledge-records-list-container" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+          <div class="tree-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading knowledge store...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Hands-Free Voice Call Overlay (ChatGPT Style) -->
+  <div id="voice-call-modal" class="modal-overlay voice-call-overlay" style="display: none;">
+    <div class="voice-call-container">
+      <div class="voice-call-header">
+        <div class="voice-call-brand">
+          <span class="pulse-dot green"></span>
+          <span id="voice-call-persona">Solutions Architect</span> • Live Call
+        </div>
+        <button id="close-voice-call-btn" class="modal-close-btn" title="End Call"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="voice-call-body">
+        <!-- Dynamic Animated Visualizer / Voice Orb -->
+        <div class="voice-orb-wrapper">
+          <div id="voice-orb" class="voice-orb state-idle">
+            <div class="voice-orb-glow"></div>
+            <div class="voice-orb-core">
+              <i id="voice-orb-icon" class="fa-solid fa-microphone voice-orb-icon"></i>
+            </div>
+            <canvas id="voice-visualizer-canvas" width="280" height="280"></canvas>
+          </div>
+        </div>
+
+        <div class="voice-call-status-box">
+          <div id="voice-call-state-text" class="voice-call-state-text">Ready to Talk</div>
+          <div id="voice-call-sub-text" class="voice-call-sub-text">Speak naturally into your microphone...</div>
+        </div>
+
+        <!-- Live Microphone Energy Meter -->
+        <div class="voice-mic-energy-container" title="Live Microphone Volume Level">
+          <div class="mic-energy-icon"><i class="fa-solid fa-volume-low"></i></div>
+          <div class="mic-energy-track">
+            <div id="mic-energy-bar" class="mic-energy-bar" style="width: 0%;"></div>
+          </div>
+          <div id="mic-energy-label" class="mic-energy-label">Mic Ready</div>
+        </div>
+
+        <!-- Live Transcript Subtitles -->
+        <div class="voice-call-transcript-card">
+          <div class="transcript-header"><i class="fa-solid fa-closed-captioning"></i> Live Conversation Subtitles</div>
+          <div id="voice-call-live-transcript" class="voice-call-live-transcript">"Say hello or click a prompt to start talking..."</div>
+        </div>
+
+        <!-- In-Modal Voice / Direct Speech Input Bar -->
+        <div class="voice-call-input-row">
+          <input type="text" id="voice-call-input" placeholder="Speak into mic (Win+H) or ask anything..." autocomplete="off">
+          <button id="voice-call-dictate-btn" class="call-input-mic-btn" title="Click to speak (triggers Win+H Voice Typing)">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <button id="voice-call-send-btn" class="call-input-send-btn" title="Send to Local AI">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Collapsible Diagnostic Tools (Non-Intrusive) -->
+        <details id="mic-diagnostic-details" style="margin: 12px auto; width: 90%; font-size: 11px; color: #94a3b8; text-align: left;">
+          <summary style="cursor: pointer; padding: 6px 12px; border-radius: 6px; background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.4); color: #d8b4fe; text-align: center; font-weight: 500;">
+            <i class="fa-solid fa-flask"></i> 🔬 Advanced Microphone Diagnostics & Gain Tools
+          </summary>
+          <div id="mic-diagnostic-panel" style="margin-top: 8px; background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: monospace;">
+            <div style="font-weight: bold; color: #38bdf8; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+              <span>[MIC_TEST FORENSIC TELEMETRY]</span>
+              <span id="diagnostic-countdown" style="color: #f43f5e; font-weight: bold;"></span>
+            </div>
+            <div style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <label style="color: #cbd5e1; font-size: 11px;"><i class="fa-solid fa-microphone"></i> Select Microphone:</label>
+              <select id="diagnostic-mic-select" style="flex: 1; background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 4px; padding: 4px 6px; font-size: 11px;"></select>
+            </div>
+            <button id="mic-diagnostic-test-btn" class="workspace-action-btn" style="background: rgba(168, 85, 247, 0.3); border: 1px solid #a855f7; color: #f3e8ff; margin: 6px 0; padding: 6px 12px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 11px;">
+              Run 5-Second Test Recording
+            </button>
+            <pre id="diagnostic-telemetry-text" style="white-space: pre-wrap; margin: 0; line-height: 1.4; color: #e2e8f0; max-height: 140px; overflow-y: auto; font-size: 10px;"></pre>
+            <div id="diagnostic-audio-player-container" style="margin-top: 8px; display: none;">
+              <div style="font-size: 10px; color: #4ade80; margin-bottom: 4px;"><i class="fa-solid fa-headphones"></i> Playback Captured Audio:</div>
+              <audio id="diagnostic-audio-player" controls style="width: 100%; height: 28px;"></audio>
+            </div>
+          </div>
+        </details>
+
+        <!-- Quick Speech Prompts -->
+        <div class="voice-call-quick-prompts">
+          <button class="voice-quick-pill" data-prompt="Hello! Who are you and how can you help me?">👋 "Hello! Who are you?"</button>
+          <button class="voice-quick-pill" data-prompt="Check docker status and microservices health">🐳 "Check docker status"</button>
+          <button class="voice-quick-pill" data-prompt="Design an AWS architecture for an e-commerce platform">☁️ "Design AWS architecture"</button>
+        </div>
+      </div>
+
+      <div class="voice-call-footer">
+        <button id="voice-call-mute-btn" class="call-control-btn" title="Mute Microphone">
+          <i class="fa-solid fa-microphone"></i>
+          <span>Mute</span>
+        </button>
+        <button id="voice-call-interrupt-btn" class="call-control-btn interrupt-btn" title="Interrupt AI Speech">
+          <i class="fa-solid fa-hand"></i>
+          <span>Interrupt</span>
+        </button>
+        <button id="end-voice-call-btn" class="call-control-btn end-call-btn" title="End Voice Call">
+          <i class="fa-solid fa-phone-slash"></i>
+          <span>End Call</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="voice_adapter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

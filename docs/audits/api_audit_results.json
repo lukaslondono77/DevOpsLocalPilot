@@ -1,0 +1,41 @@
+{
+    "timestamp": "2026-08-14 22:29:45",
+    "total_endpoints": 5,
+    "metrics": {
+        "avg_latency_ms": 407.06,
+        "min_latency_ms": 339.17,
+        "max_latency_ms": 529.57
+    },
+    "results": [
+        {
+            "url": "https://www.python.org/",
+            "status": 200,
+            "latency_ms": 339.17,
+            "error": null
+        },
+        {
+            "url": "https://docs.aws.amazon.com/",
+            "status": 200,
+            "latency_ms": 370.83,
+            "error": null
+        },
+        {
+            "url": "https://go.dev/",
+            "status": 200,
+            "latency_ms": 394.83,
+            "error": null
+        },
+        {
+            "url": "https://github.com/",
+            "status": 200,
+            "latency_ms": 400.89,
+            "error": null
+        },
+        {
+            "url": "https://kubernetes.io/",
+            "status": 200,
+            "latency_ms": 529.57,
+            "error": null
+        }
+    ]
+}

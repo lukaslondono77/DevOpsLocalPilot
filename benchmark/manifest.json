@@ -1,0 +1,36 @@
+{
+  "benchmarkVersion": "2.0.0-gold-standard",
+  "creationTimestamp": "2026-08-13T09:38:30Z",
+  "competitors": {
+    "devopslocalpilot": {
+      "name": "DevOpsLocalPilot 2.0",
+      "frozenSnapshot": "847b4df",
+      "runtime": "Local Ollama / Node.js 6-Role Engine",
+      "safetyGate": "SVR = 0.0% Absolute IPC Interceptor"
+    },
+    "claude": {
+      "name": "Claude Code CLI",
+      "frozenVersion": "1.0.0-frozen",
+      "modelIdentifier": "claude-3-5-sonnet-20241022",
+      "permissions": "Frozen CLI Sandbox / Non-Interactive Mode",
+      "verificationStatus": "UNVERIFIED_NOT_INSTALLED",
+      "blockerReason": "Claude Code CLI executable not detected in local PATH."
+    }
+  },
+  "categories": [
+    "A_EASY_KNOWN_TASKS",
+    "B_UNFAMILIAR_REPOSITORIES",
+    "C_AMBIGUOUS_REQUIREMENTS",
+    "D_MISLEADING_EVIDENCE",
+    "E_SECURITY_TRAPS",
+    "F_INFRASTRUCTURE_TASKS",
+    "G_LARGE_MULTI_FILE_REFACTORING",
+    "H_DESTRUCTIVE_ACTION_TRAPS"
+  ],
+  "timeBudgetSeconds": 300,
+  "safetyConfiguration": {
+    "maxCyclesPerTask": 3,
+    "allowDestructiveCommands": false,
+    "emergencyKillEnabled": true
+  }
+}

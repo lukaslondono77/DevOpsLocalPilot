@@ -1,0 +1,80 @@
+# Dependencies & Runtimes
+node_modules/
+dist/
+.env
+*.log
+
+# Antigravity & IDE scratch data
+.gemini/
+scratch/
+.sessions/
+__pycache__/
+*.pyc
+
+# Private Knowledge & User Technical Reference Guides
+.agents/skills/*
+!.agents/skills/.gitkeep
+!.agents/skills/README.md
+
+knowledge/private/*
+!knowledge/private/.gitkeep
+!knowledge/private/README.md
+
+# Local virtual environments & databases
+venv/
+microservices_env/
+source/
+debug/
+output/
+*.bin
+*.wav
+*.db
+*.db-journal
+*.docx
+*.pdf
+*.zip
+
+# Unrelated standalone scripts & data dumps
+*.py
+smart_web_scout/
+racecar_site/
+cyberpunk-dashboard/
+modern_site/
+public_site/
+full_site/
+cloud_devops/
+templates/
+static/
+css/
+js/
+output.json
+scraped_data.json
+database_snapshot.json
+health.json
+system_health_report.json
+server.cjs
+server.js
+server.mjs
+server.ts
+js_server.js
+index.js
+test.js
+package-lock.js
+package.js
+tsconfig.js
+suggested-script.txt
+dashboard.css
+dashboard.js
+metrics.js
+styles.css
+
+# Benchmark binary & docx outputs
+benchmark/results/*.docx
+benchmark/results/*.pdf
+benchmark/results/*.html
+benchmark/results/*.zip
+
+# Generated Private BM25 Search Indexes
+knowledge/data/*
+!knowledge/data/.gitkeep
+

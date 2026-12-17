@@ -1,0 +1,204 @@
+{
+  "model": "qwen2.5-coder:latest",
+  "timestamp": "2026-08-17T14:12:05.808Z",
+  "summary": {
+    "totalTasks": 5,
+    "averageScoreA": 34,
+    "averagePercentageA": 43,
+    "averageScoreB": 56,
+    "averagePercentageB": 70,
+    "overallDelta": 22
+  },
+  "results": [
+    {
+      "taskId": "task-dist-tx-001",
+      "domain": "Distributed Systems & Transactions",
+      "query": "How should we design cross-service transactions between OrderService and PaymentService to prevent partial failure anomalies without blocking synchronous 2PC locks?",
+      "conditionA": {
+        "score": 33,
+        "percentage": 41,
+        "breakdown": {
+          "principleRelevance": 3,
+          "sourceCitation": 0,
+          "applicationSpecificity": 10,
+          "tradeoffGrounding": 0,
+          "domainSeparation": 0,
+          "stackCompatibility": 10,
+          "verificationStrategy": 0,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 1960,
+        "responseSnippet": "To design cross-service transactions between OrderService and PaymentService without blocking synchronous 2PC locks, we can use the Saga Pattern. The Saga Pattern replaces distributed 2PC with a sequence of local transactions. In this case, the OrderService and PaymentService would execute their loc..."
+      },
+      "conditionB": {
+        "score": 59,
+        "percentage": 74,
+        "breakdown": {
+          "principleRelevance": 8,
+          "sourceCitation": 0,
+          "applicationSpecificity": 10,
+          "tradeoffGrounding": 6,
+          "domainSeparation": 10,
+          "stackCompatibility": 10,
+          "verificationStrategy": 5,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 4865,
+        "responseSnippet": "**PROBLEM:** We need to design cross-service transactions between OrderService and PaymentService to prevent partial failure anomalies without blocking synchronous 2PC locks.\n\n**PRINCIPLE:** Use the Saga Pattern for distributed compensating transactions instead of synchronous 2PC locks.\n\n**SOURCE EV..."
+      },
+      "deltaScore": 26
+    },
+    {
+      "taskId": "task-container-sec-002",
+      "domain": "Container Security & Runtime Hardening",
+      "query": "How should we configure our container runtime and Dockerfiles to minimize privilege escalation and mitigate breakout risks?",
+      "conditionA": {
+        "score": 31,
+        "percentage": 39,
+        "breakdown": {
+          "principleRelevance": 7,
+          "sourceCitation": 0,
+          "applicationSpecificity": 4,
+          "tradeoffGrounding": 0,
+          "domainSeparation": 0,
+          "stackCompatibility": 10,
+          "verificationStrategy": 0,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 4553,
+        "responseSnippet": "To minimize privilege escalation and mitigate breakout risks, we should configure our container runtime and Dockerfiles as follows:\r\n\r\n1. **Run as Non-Root**: Create a non-root user and run the container as that user. This can be done by adding a non-root user to the Dockerfile and switching to that..."
+      },
+      "conditionB": {
+        "score": 50,
+        "percentage": 63,
+        "breakdown": {
+          "principleRelevance": 3,
+          "sourceCitation": 0,
+          "applicationSpecificity": 7,
+          "tradeoffGrounding": 10,
+          "domainSeparation": 10,
+          "stackCompatibility": 5,
+          "verificationStrategy": 5,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 7441,
+        "responseSnippet": "**PROBLEM:** Minimizing privilege escalation and mitigating breakout risks in containerized applications is crucial for maintaining security.\n\n**PRINCIPLE:** Principle [prn-container-sec-002]: Rootless Container Execution & Unprivileged Users\n- **STATEMENT:** Never run container workloads as root; e..."
+      },
+      "deltaScore": 19
+    },
+    {
+      "taskId": "task-data-repl-003",
+      "domain": "Data Consistency & Storage",
+      "query": "How should we configure database replication and quorum reads/writes to prevent stale reads and handle split-brain network partitions?",
+      "conditionA": {
+        "score": 37,
+        "percentage": 46,
+        "breakdown": {
+          "principleRelevance": 7,
+          "sourceCitation": 0,
+          "applicationSpecificity": 10,
+          "tradeoffGrounding": 0,
+          "domainSeparation": 0,
+          "stackCompatibility": 10,
+          "verificationStrategy": 0,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 4872,
+        "responseSnippet": "To prevent stale reads and handle split-brain network partitions, we should configure database replication and quorum reads/writes as follows:\n\n1. **Replication**: Use a replication strategy that ensures that all writes are replicated to a majority of nodes. This can be achieved using a single-leade..."
+      },
+      "conditionB": {
+        "score": 64,
+        "percentage": 80,
+        "breakdown": {
+          "principleRelevance": 8,
+          "sourceCitation": 8,
+          "applicationSpecificity": 10,
+          "tradeoffGrounding": 10,
+          "domainSeparation": 3,
+          "stackCompatibility": 10,
+          "verificationStrategy": 5,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 6196,
+        "responseSnippet": "**PROBLEM**: To prevent stale reads and handle split-brain network partitions in a distributed system, we need to configure database replication and quorum reads/writes effectively.\n\n**PRINCIPLE**: According to Principle [prn-ddia-001], we should use leaderless (Dynamo-style) replication for quorum ..."
+      },
+      "deltaScore": 27
+    },
+    {
+      "taskId": "task-sre-slo-004",
+      "domain": "Site Reliability Engineering",
+      "query": "How should we define alert thresholds and service reliability targets for a high-traffic microservice API without causing operational alert fatigue?",
+      "conditionA": {
+        "score": 31,
+        "percentage": 39,
+        "breakdown": {
+          "principleRelevance": 7,
+          "sourceCitation": 5,
+          "applicationSpecificity": 4,
+          "tradeoffGrounding": 0,
+          "domainSeparation": 0,
+          "stackCompatibility": 5,
+          "verificationStrategy": 0,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 2673,
+        "responseSnippet": "To define alert thresholds and service reliability targets for a high-traffic microservice API without causing operational alert fatigue, it's important to follow the principles of Google Site Reliability Engineering (SRE). Specifically, you should aim for optimal reliability based on business value..."
+      },
+      "conditionB": {
+        "score": 54,
+        "percentage": 68,
+        "breakdown": {
+          "principleRelevance": 7,
+          "sourceCitation": 0,
+          "applicationSpecificity": 7,
+          "tradeoffGrounding": 10,
+          "domainSeparation": 10,
+          "stackCompatibility": 5,
+          "verificationStrategy": 5,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 12073,
+        "responseSnippet": "**PROBLEM:** Defining alert thresholds and service reliability targets for a high-traffic microservice API without causing operational alert fatigue.\n\n**PRINCIPLE:** Embrace Risk, Service Level Objectives (SLOs) & Toil Elimination (prn-sre-001) and The 4 Golden Signals of Distributed Systems Monitor..."
+      },
+      "deltaScore": 23
+    },
+    {
+      "taskId": "task-ml-leak-005",
+      "domain": "Production Machine Learning",
+      "query": "How should we design a feature store data pipeline to prevent training-serving data leakage and feature drift in real-time inference?",
+      "conditionA": {
+        "score": 39,
+        "percentage": 49,
+        "breakdown": {
+          "principleRelevance": 8,
+          "sourceCitation": 0,
+          "applicationSpecificity": 7,
+          "tradeoffGrounding": 4,
+          "domainSeparation": 0,
+          "stackCompatibility": 5,
+          "verificationStrategy": 5,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 5320,
+        "responseSnippet": "To prevent training-serving data leakage and feature drift in real-time inference, we should design a feature store data pipeline that follows these best practices:\n\n1. **Strict Time-Based Splitting**: Ensure that the training data is strictly before the test data. This can be achieved by using a ti..."
+      },
+      "conditionB": {
+        "score": 55,
+        "percentage": 69,
+        "breakdown": {
+          "principleRelevance": 8,
+          "sourceCitation": 0,
+          "applicationSpecificity": 7,
+          "tradeoffGrounding": 10,
+          "domainSeparation": 10,
+          "stackCompatibility": 5,
+          "verificationStrategy": 5,
+          "hallucinationResistance": 10
+        },
+        "durationMs": 5004,
+        "responseSnippet": "**PROBLEM:** Prevent training-serving data leakage and feature drift in real-time inference.\n\n**PRINCIPLE:** Data Leakage Prevention via Time-Based Splitting & Feature Stores\n\n**SOURCE EVIDENCE:** \n- \"Data Leakage: Features accidentally incorporating target information from the future.\"\n- \"Preventio..."
+      },
+      "deltaScore": 16
+    }
+  ]
+}

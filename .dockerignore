@@ -1,0 +1,24 @@
+# Version Control
+.git
+.gitignore
+.github
+
+# Developer Test Scripts & Benchmarks
+scripts/
+benchmark/
+audit_logs/
+.agents/
+.sessions/
+scratch/
+
+# Build & Test Artifacts
+dist/
+dist-electron/
+coverage/
+*.log
+*.tmp
+
+# Environment & Sensitive Credentials
+.env
+*.pem
+*.key

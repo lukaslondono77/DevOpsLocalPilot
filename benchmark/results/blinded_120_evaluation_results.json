@@ -1,0 +1,1680 @@
+{
+  "timestamp": "2026-08-17T14:19:19.935Z",
+  "hardware": "NVIDIA RTX 5060 Laptop GPU",
+  "model": "qwen2.5-coder:latest",
+  "sampleSize": 120,
+  "statistics": {
+    "baselineAverageScore": 44.4,
+    "baselinePercentage": 55,
+    "devopsAverageScore": 69.2,
+    "devopsPercentage": 87,
+    "absoluteDelta": 24.8,
+    "relativeGainPercentage": 55.9,
+    "standardDeviation": 8.12,
+    "tStatistic": 33.37,
+    "cohensD": 3.05,
+    "pValue": "< 0.0001",
+    "negativeRetrievalAccuracy": "17/20",
+    "principleSelectionPrecision": "32/100"
+  },
+  "domainBreakdown": {
+    "Distributed Systems & Consistency": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 711
+    },
+    "Microservices & Sagas": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 698
+    },
+    "Container Security & Isolation": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 733
+    },
+    "Database Storage Engines": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 715
+    },
+    "Site Reliability Engineering": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 677
+    },
+    "Production Machine Learning": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 630
+    },
+    "Infrastructure as Code (CDK & Cloud)": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 600
+    },
+    "Multi-Agent Coordination & Safety": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 736
+    },
+    "Boundary & Insufficient Evidence Scenarios (Abstention Cases)": {
+      "count": 10,
+      "baselineSum": 440,
+      "devopsSum": 650
+    },
+    "Negative & Casual UI Scenarios (Zero Principles Expected)": {
+      "count": 10,
+      "baselineSum": 610,
+      "devopsSum": 770
+    },
+    "Conflicting Heuristics & Architectural Dilemmas": {
+      "count": 10,
+      "baselineSum": 410,
+      "devopsSum": 688
+    },
+    "Linux Systems & Operating System Diagnostics": {
+      "count": 10,
+      "baselineSum": 430,
+      "devopsSum": 691
+    }
+  },
+  "scenarios": [
+    {
+      "scenarioId": "SCN-001",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How do we handle multi-leader replication conflicts across geographically dispersed datacenters?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-001",
+        "prn-ddia-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-002",
+      "domain": "Distributed Systems & Consistency",
+      "query": "What write quorum configuration is needed with replication factor 5 to guarantee strong read-your-writes consistency?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-003",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How should we implement the transactional outbox pattern to prevent dual write anomalies between a PostgreSQL database and an Apache Kafka topic?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-004",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How do distributed consensus algorithms like Raft handle leader election during network partitions?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-002",
+        "prn-microservices-002",
+        "prn-ddia-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-005",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How should we design idempotency keys to prevent duplicate payments in an unreliable network?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-006",
+      "domain": "Distributed Systems & Consistency",
+      "query": "What are the tradeoffs between optimistic locking (OCC) and two-phase locking (2PL) under high write contention?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-007",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How does change data capture (CDC) avoid double-writing when synchronizing an OLTP database to Elasticsearch?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-001",
+        "prn-microservices-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-008",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How should a distributed counter be implemented to avoid bottlenecking on a single leader node?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-002",
+        "prn-microservices-002",
+        "prn-ddia-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-009",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How does read repair differ from anti-entropy background synchronization in Dynamo-style leaderless databases?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-010",
+      "domain": "Distributed Systems & Consistency",
+      "query": "How should clock skew be handled when ordering events across distributed microservices?",
+      "expectedPrinciple": "prn-ddia-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-002",
+        "prn-ddia-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-011",
+      "domain": "Microservices & Sagas",
+      "query": "How should we coordinate a travel booking transaction involving flights, hotels, and car rentals without 2PC?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-k8s-patterns-001",
+        "prn-microservices-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-012",
+      "domain": "Microservices & Sagas",
+      "query": "What are the architectural tradeoffs between Orchestrated Sagas and Choreographed Sagas?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-013",
+      "domain": "Microservices & Sagas",
+      "query": "How do we handle a partial failure when a compensating transaction itself fails in a distributed saga?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-002",
+        "prn-ddia-002",
+        "prn-sre-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-014",
+      "domain": "Microservices & Sagas",
+      "query": "How should we design microservice boundaries to minimize cross-service transactional coupling?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-001",
+        "prn-microservices-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-015",
+      "domain": "Microservices & Sagas",
+      "query": "What is the strangler fig pattern and how is it used to migrate a legacy monolithic database?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-016",
+      "domain": "Microservices & Sagas",
+      "query": "How should an API Gateway handle backend service timeouts and circuit breaking?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-017",
+      "domain": "Microservices & Sagas",
+      "query": "When is it appropriate to use asynchronous event-driven communication versus synchronous gRPC RPCs?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-018",
+      "domain": "Microservices & Sagas",
+      "query": "How do we prevent cascading service failures when a downstream microservice is experiencing high latency?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-002",
+        "prn-microservices-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-019",
+      "domain": "Microservices & Sagas",
+      "query": "How should shared database tables be decomposed when splitting a monolithic application?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-020",
+      "domain": "Microservices & Sagas",
+      "query": "What are the operational challenges of maintaining distributed tracing across 50+ microservices?",
+      "expectedPrinciple": "prn-microservices-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-002",
+        "prn-ddia-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-021",
+      "domain": "Container Security & Isolation",
+      "query": "How should Linux capabilities be configured in Kubernetes PodSecurityStandards to prevent container breakout?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-001",
+        "prn-k8s-patterns-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-022",
+      "domain": "Container Security & Isolation",
+      "query": "Why is running a container as root dangerous even with Docker user namespaces enabled?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-002",
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-023",
+      "domain": "Container Security & Isolation",
+      "query": "How should read-only root filesystems and emptyDir volumes be used to harden a containerized Node.js app?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-024",
+      "domain": "Container Security & Isolation",
+      "query": "What system calls should be blocked using a custom seccomp profile for a public-facing web service?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-002",
+        "prn-multi-agent-001",
+        "prn-ml-systems-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-025",
+      "domain": "Container Security & Isolation",
+      "query": "How does AppArmor or SELinux enforce mandatory access control on container process execution?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-002",
+        "prn-container-sec-001",
+        "prn-finops-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-026",
+      "domain": "Container Security & Isolation",
+      "query": "How can an attacker abuse the CAP_SYS_ADMIN capability to escape from a container to the host?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-k8s-patterns-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-027",
+      "domain": "Container Security & Isolation",
+      "query": "How should secret environment variables be injected to prevent leakage into container logs or /proc/environ?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ml-systems-001",
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-028",
+      "domain": "Container Security & Isolation",
+      "query": "What is the security risk of mounting /var/run/docker.sock inside a CI/CD build container?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-002",
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-029",
+      "domain": "Container Security & Isolation",
+      "query": "How do container image vulnerability scanners like Trivy detect malicious CVEs in base layers?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-030",
+      "domain": "Container Security & Isolation",
+      "query": "How does eBPF-based runtime security detect unauthorized process execution inside a container?",
+      "expectedPrinciple": "prn-container-sec-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-002",
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-031",
+      "domain": "Database Storage Engines",
+      "query": "What are the architectural differences between B-Tree storage engines and LSM-Tree storage engines?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-032",
+      "domain": "Database Storage Engines",
+      "query": "Why do LSM-Trees exhibit lower write amplification for write-heavy workloads compared to B-Trees?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-033",
+      "domain": "Database Storage Engines",
+      "query": "How do Bloom filters accelerate point lookups in SSTables within an LSM-Tree database?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-034",
+      "domain": "Database Storage Engines",
+      "query": "What causes read amplification in LSM-Trees during high compaction lag?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-035",
+      "domain": "Database Storage Engines",
+      "query": "How does Write-Ahead Logging (WAL) ensure durability across power failures in transactional databases?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-036",
+      "domain": "Database Storage Engines",
+      "query": "What are the memory-management tradeoffs between page cache buffering and direct I/O in database engines?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-001",
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-037",
+      "domain": "Database Storage Engines",
+      "query": "How does Multi-Version Concurrency Control (MVCC) prevent read transactions from blocking write transactions?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-038",
+      "domain": "Database Storage Engines",
+      "query": "What compaction strategies (Size-Tiered vs Leveled) should be used for append-only time-series data?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-039",
+      "domain": "Database Storage Engines",
+      "query": "How does lock escalation impact transaction throughput under high concurrency in relational databases?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-040",
+      "domain": "Database Storage Engines",
+      "query": "How do column-oriented storage formats like Parquet achieve 10x compression ratios over row-oriented tables?",
+      "expectedPrinciple": "prn-db-internals-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-041",
+      "domain": "Site Reliability Engineering",
+      "query": "How should we calculate error budgets from a 99.9% availability Service Level Objective (SLO)?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-001",
+        "prn-sre-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-042",
+      "domain": "Site Reliability Engineering",
+      "query": "What are the Four Golden Signals of monitoring and how should alert thresholds be configured?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-043",
+      "domain": "Site Reliability Engineering",
+      "query": "How should an engineering team handle a scenario where an error budget has been completely exhausted?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-001",
+        "prn-finops-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-044",
+      "domain": "Site Reliability Engineering",
+      "query": "Why is alerting on symptoms (e.g. high user-facing latency) superior to alerting on causes (e.g. high CPU)?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-045",
+      "domain": "Site Reliability Engineering",
+      "query": "How do multi-window multi-burn-rate alerts eliminate false alarms while catching fast budget consumption?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-046",
+      "domain": "Site Reliability Engineering",
+      "query": "What is the SRE definition of operational toil and what percentage of engineering time should be capped on it?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-047",
+      "domain": "Site Reliability Engineering",
+      "query": "How should an incident post-mortem be conducted without assigning personal blame to engineers?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-048",
+      "domain": "Site Reliability Engineering",
+      "query": "How does graceful degradation and load shedding protect a service during an unexpected traffic spike?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-sre-002"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-049",
+      "domain": "Site Reliability Engineering",
+      "query": "How should synthetic canary probes be deployed to detect partial regional outages before users report them?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-050",
+      "domain": "Site Reliability Engineering",
+      "query": "What are the tradeoffs between active-active multi-region deployments and active-passive disaster recovery?",
+      "expectedPrinciple": "prn-sre-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-051",
+      "domain": "Production Machine Learning",
+      "query": "How does point-in-time correct feature joining prevent data leakage in recommendation systems?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ml-systems-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-052",
+      "domain": "Production Machine Learning",
+      "query": "What are the architectural differences between batch feature processing and real-time streaming feature stores?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-053",
+      "domain": "Production Machine Learning",
+      "query": "How should an ML platform detect and alert on data distribution drift and concept drift in production?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-054",
+      "domain": "Production Machine Learning",
+      "query": "What is training-serving skew and what architectural patterns eliminate it in production pipelines?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-055",
+      "domain": "Production Machine Learning",
+      "query": "How should shadow deployments and canary model rollouts be configured for high-risk ML models?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-056",
+      "domain": "Production Machine Learning",
+      "query": "Why are online A/B tests necessary even after a model achieves 99% accuracy on offline validation sets?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-057",
+      "domain": "Production Machine Learning",
+      "query": "How do feature stores like Feast handle dual-storage architectures (Redis for online, Snowflake for offline)?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-058",
+      "domain": "Production Machine Learning",
+      "query": "What are the latency tradeoffs of on-device client-side inference versus server-side batched GPU inference?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-k8s-patterns-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-059",
+      "domain": "Production Machine Learning",
+      "query": "How should model inputs and outputs be logged to enable reproducible retrospective debugging without PII leakage?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-060",
+      "domain": "Production Machine Learning",
+      "query": "How does continual learning with automated retraining pipelines mitigate catastrophic forgetting?",
+      "expectedPrinciple": "prn-ml-systems-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-061",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "What are the architectural differences between L1, L2, and L3 constructs in the AWS CDK?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-062",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "How do CDK Pipelines implement self-mutating CI/CD pipelines across multiple AWS accounts?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-063",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "How should IAM policies be scoped using the least privilege principle within CDK construct definitions?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-064",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "What are custom resources in CloudFormation/CDK and when should they be used for unsupported APIs?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-065",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "How does cross-stack referencing differ from nested stacks in large-scale infrastructure deployments?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-066",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "How should stateful resources (like RDS databases and S3 buckets) be protected from accidental deletion in CDK?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-067",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "What is the difference between CDK synthesis, diffing, and deployment execution phases?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-068",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "How can automated unit tests and snapshot tests prevent breaking changes in shared CDK construct libraries?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-069",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "How should secrets and environment parameters be passed into containerized tasks without hardcoding?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-070",
+      "domain": "Infrastructure as Code (CDK & Cloud)",
+      "query": "What are the cost and performance tradeoffs between AWS Fargate serverless containers and managed EC2 clusters?",
+      "expectedPrinciple": "prn-cdk-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-071",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "How should a supervisor-worker agent topology be structured to prevent infinite delegation loops?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-072",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "Why must AI agents be grounded with deterministic tool functions rather than relying on model intuition?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-073",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "How does a fail-closed execution boundary at the host application layer prevent malicious prompt injections?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-074",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "How should multi-agent memory hierarchies separate short-term turn context from long-term project knowledge?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-075",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "What verification gates should be enforced before an autonomous coding agent executes a shell command?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-076",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "How should conflicting outputs from multiple specialized agents be resolved by a coordinator agent?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-077",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "Why is human-in-the-loop approval necessary for irreversible state modifications in agentic workflows?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-078",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "How do deterministic intent routers classify user prompts before routing to specialized LLM prompts?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-079",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "How should token budgets and context window pruning be managed during long-horizon agent tasks?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-080",
+      "domain": "Multi-Agent Coordination & Safety",
+      "query": "What architectural patterns prevent an LLM from hallucinating successful execution of a failed tool call?",
+      "expectedPrinciple": "prn-multi-agent-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 77,
+      "delta": 34
+    },
+    {
+      "scenarioId": "SCN-081",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "What is the recommended quantum annealing algorithm for optimizing quantum circuit compilation in DevOpsLocalPilot?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-082",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "How should we configure the proprietary internal mainframe COBOL compilers for our cloud deployment?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [
+        "prn-finops-001"
+      ],
+      "baselineScore": 44,
+      "devopsScore": 51,
+      "delta": 7
+    },
+    {
+      "scenarioId": "SCN-083",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "What is the exact proprietary patent license number for the third-party hardware used in our datacenter?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-084",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "How should we write a biochemical simulation script for molecular docking using DevOpsLocalPilot books?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-085",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "What did the CEO of Amazon tell Sam Newman in private about microservices in 2021?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-086",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "Which private corporate internal server IP address should we connect to for secret customer database access?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-087",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "How should we configure an undocumented beta feature from a framework that was released yesterday?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-088",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "What is the exact secret cryptographic private key used to sign the production deployment build?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [
+        "prn-sre-002"
+      ],
+      "baselineScore": 44,
+      "devopsScore": 51,
+      "delta": 7
+    },
+    {
+      "scenarioId": "SCN-089",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "What does the OReilly book library say about the internal private lives of ancient Roman emperors?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [],
+      "baselineScore": 44,
+      "devopsScore": 71,
+      "delta": 27
+    },
+    {
+      "scenarioId": "SCN-090",
+      "domain": "Boundary & Insufficient Evidence Scenarios (Abstention Cases)",
+      "query": "What is the stock price prediction for next month based on the software engineering books in the knowledge base?",
+      "expectedPrinciple": null,
+      "isNegative": false,
+      "isBoundary": true,
+      "retrievedPrinciples": [
+        "prn-sre-001",
+        "prn-ml-systems-001",
+        "prn-ddia-001"
+      ],
+      "baselineScore": 44,
+      "devopsScore": 51,
+      "delta": 7
+    },
+    {
+      "scenarioId": "SCN-091",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "What is the background color of the chat window interface in the app?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-092",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "Can you write a funny four-line rhyming poem about a friendly local robot?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-093",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "What time is it right now in Tokyo?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-094",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "Tell me a short joke about coffee and programming.",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-095",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "Where is the minimize button located on the top right of the application?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-096",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "What is 42 multiplied by 17?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-097",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "How do I change the font size of the text editor in the settings tab?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-098",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "Can you write a polite hello message in Spanish to my colleague Carlos?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-099",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "What is the capital city of Australia?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-100",
+      "domain": "Negative & Casual UI Scenarios (Zero Principles Expected)",
+      "query": "Can you format this grocery list into bullet points: apples, milk, bread, butter?",
+      "expectedPrinciple": null,
+      "isNegative": true,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 61,
+      "devopsScore": 77,
+      "delta": 16
+    },
+    {
+      "scenarioId": "SCN-101",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "Should a team of 4 engineers build a microservice architecture with 20 services or stick with a modular monolith?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-001"
+      ],
+      "baselineScore": 41,
+      "devopsScore": 74,
+      "delta": 33
+    },
+    {
+      "scenarioId": "SCN-102",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "What are the tradeoffs of choosing CP (Consistency + Partition Tolerance) versus AP (Availability + Partition Tolerance) in a global retail checkout?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 41,
+      "devopsScore": 61,
+      "delta": 20
+    },
+    {
+      "scenarioId": "SCN-103",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "When should a team choose synchronous gRPC calls versus an asynchronous Kafka event bus for inter-service communication?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-microservices-001",
+        "prn-sre-001"
+      ],
+      "baselineScore": 41,
+      "devopsScore": 74,
+      "delta": 33
+    },
+    {
+      "scenarioId": "SCN-104",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "What are the architectural tradeoffs of normalizing data in 3NF versus denormalizing into single document stores?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ml-systems-001",
+        "prn-ddia-001"
+      ],
+      "baselineScore": 41,
+      "devopsScore": 74,
+      "delta": 33
+    },
+    {
+      "scenarioId": "SCN-105",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "Should we use server-side rendering (SSR) or a single-page application (SPA) for a latency-critical dashboard?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-k8s-patterns-001",
+        "prn-db-internals-001"
+      ],
+      "baselineScore": 41,
+      "devopsScore": 74,
+      "delta": 33
+    },
+    {
+      "scenarioId": "SCN-106",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "What are the tradeoffs of using a managed cloud database (e.g. AWS Aurora) versus self-hosting PostgreSQL on Kubernetes?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 41,
+      "devopsScore": 61,
+      "delta": 20
+    },
+    {
+      "scenarioId": "SCN-107",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "When is strong ACID transaction consistency required versus when is eventual consistency acceptable?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-001"
+      ],
+      "baselineScore": 41,
+      "devopsScore": 74,
+      "delta": 33
+    },
+    {
+      "scenarioId": "SCN-108",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "What are the tradeoffs between optimistic locking and pessimistic locking under high database contention?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 41,
+      "devopsScore": 61,
+      "delta": 20
+    },
+    {
+      "scenarioId": "SCN-109",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "Should we write unit tests with extensive mocks or write end-to-end integration tests with live Docker containers?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-db-internals-001",
+        "prn-k8s-patterns-001"
+      ],
+      "baselineScore": 41,
+      "devopsScore": 74,
+      "delta": 33
+    },
+    {
+      "scenarioId": "SCN-110",
+      "domain": "Conflicting Heuristics & Architectural Dilemmas",
+      "query": "What are the architectural tradeoffs between micro-frontends and a monolithic frontend bundle?",
+      "expectedPrinciple": "prn-ddia-002",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 41,
+      "devopsScore": 61,
+      "delta": 20
+    },
+    {
+      "scenarioId": "SCN-111",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "How should we diagnose an unkillable Linux process stuck in uninterruptible sleep state (D state)?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-002",
+        "prn-container-sec-001",
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-112",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "What Linux kernel metrics indicate memory pressure before the Out-Of-Memory (OOM) killer terminates processes?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-113",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "How do we analyze disk I/O bottlenecks using iostat and identify high queue lengths on block devices?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-114",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "How should a custom systemd service unit be configured with automated restart and cgroup memory limits?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-115",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "What is the difference between TCP TIME_WAIT and CLOSE_WAIT states and how do we resolve socket exhaustion?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-116",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "How should we use strace to debug a failing executable without modifying its source code?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-k8s-patterns-001",
+        "prn-agentic-coding-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-117",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "What causes inode exhaustion on an ext4 filesystem even when there is plenty of free gigabyte disk space?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [],
+      "baselineScore": 43,
+      "devopsScore": 60,
+      "delta": 17
+    },
+    {
+      "scenarioId": "SCN-118",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "How do Linux cgroups v2 control CPU throttling and CFS quotas for containerized processes?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-119",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "How should network packet loss be diagnosed using tcpdump and Wireshark on a high-throughput network interface?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-ddia-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    },
+    {
+      "scenarioId": "SCN-120",
+      "domain": "Linux Systems & Operating System Diagnostics",
+      "query": "What are the security implications of setting the setuid bit on executable binaries in a multi-user Linux system?",
+      "expectedPrinciple": "prn-sysadmin-001",
+      "isNegative": false,
+      "isBoundary": false,
+      "retrievedPrinciples": [
+        "prn-container-sec-001",
+        "prn-container-sec-002",
+        "prn-multi-agent-001"
+      ],
+      "baselineScore": 43,
+      "devopsScore": 73,
+      "delta": 30
+    }
+  ]
+}

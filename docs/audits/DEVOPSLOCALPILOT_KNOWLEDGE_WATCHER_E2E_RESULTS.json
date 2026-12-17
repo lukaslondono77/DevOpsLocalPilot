@@ -1,0 +1,176 @@
+{
+  "baseline": {
+    "indexVersion": 88,
+    "sources": 14,
+    "chunks": 68,
+    "terms": 1315,
+    "lastIndexed": "2026-08-12T03:20:29.301Z",
+    "models": [
+      "llama3.1:8b",
+      "deepseek-r1:8b",
+      "qwen2.5-coder:latest"
+    ]
+  },
+  "testFile": {
+    "path": "C:\\Users\\lukas\\OneDrive\\Desktop\\newagent\\.agents\\skills\\devopslocalpilot-watcher-e2e-test\\SKILL.md",
+    "hashV1": "d50e5ac0b9e54f4821216739eb424c136f57d4fd7b7008ad2aa70e0fe723b03d",
+    "sizeV1": 666
+  },
+  "phase3": {
+    "detectedAt": "2026-08-12T03:27:29.415Z",
+    "activatedAt": "2026-08-12T03:27:32.445Z",
+    "reindexCount": 1,
+    "debounceMs": 3000,
+    "postAdd": {
+      "sources": 15,
+      "chunks": 72,
+      "terms": 1315,
+      "version": 89
+    }
+  },
+  "phase4": {
+    "rapidWrites": 5,
+    "reindexOps": 0
+  },
+  "phase5": {
+    "oldHash": "11e511de9968d2a2",
+    "newHash": "5dade2e960f16fa9",
+    "hashChanged": true,
+    "reindexTriggered": true
+  },
+  "phase6": {
+    "candidateDir": "C:\\Users\\lukas\\OneDrive\\Desktop\\newagent\\knowledge\\data\\candidate",
+    "candidateSources": 15,
+    "candidateChunks": 72,
+    "candidateHashes": 72
+  },
+  "phase7": {
+    "passed": true,
+    "reason": "All quality gates passed",
+    "details": {
+      "sourceCount": 15,
+      "chunkCount": 72,
+      "termCount": 1326,
+      "uniqueHashes": 72,
+      "positiveSearchResults": 3,
+      "negativeSearchResults": 0
+    }
+  },
+  "phase8": {
+    "activated": true,
+    "version": 92,
+    "v2Searchable": true
+  },
+  "phase9": {
+    "query": "DEVOPSLOCALPILOT_E2E_WATCHER_SENTINEL_847291_VERSION_TWO",
+    "resultCount": 1,
+    "topScore": 5.59,
+    "topSource": ".agents\\skills\\devopslocalpilot-watcher-e2e-test\\SKILL.md",
+    "topChunkId": "SKILL-chunk-3",
+    "contentPreview": "DEVOPSLOCALPILOT_E2E_WATCHER_SENTINEL_847291_VERSION_TWO is the updated version of the knowledge-watcher integration tes"
+  },
+  "phase10": {
+    "model": "llama3.1:8b",
+    "payloadContainsSentinel": true,
+    "endpoint": "http://localhost:11434/api/chat",
+    "responseLength": 438
+  },
+  "phase11": {
+    "llama3.1:8b": {
+      "sentinelInContext": true,
+      "responded": true,
+      "endpoint": "http://localhost:11434",
+      "responseLength": 649
+    },
+    "deepseek-r1:8b": {
+      "sentinelInContext": true,
+      "responded": true,
+      "endpoint": "http://localhost:11434",
+      "responseLength": 1854
+    },
+    "qwen2.5-coder:latest": {
+      "sentinelInContext": true,
+      "responded": true,
+      "endpoint": "http://localhost:11434",
+      "responseLength": 171
+    }
+  },
+  "phase12": {
+    "payloadContainsSentinel": false,
+    "model": "llama3.1:8b",
+    "responseLength": 920
+  },
+  "phase13": {
+    "What is the capital of France?": {
+      "results": 0,
+      "containsSentinel": false
+    },
+    "What is 17 multiplied by 23?": {
+      "results": 0,
+      "containsSentinel": false
+    },
+    "Write a poem about rain.": {
+      "results": 0,
+      "containsSentinel": false
+    }
+  },
+  "phase14": {
+    "modified": true
+  },
+  "phase15": {
+    "v1Results": 0,
+    "v2Results": 1,
+    "staleV1Only": 0
+  },
+  "phase16": {
+    "preFailVersion": 94,
+    "postFailVersion": 94,
+    "preFailChunks": 72,
+    "postFailChunks": 72,
+    "failReason": "Candidate index has 0 source files"
+  },
+  "phase17": {
+    "recovered": true,
+    "version": 95,
+    "sentinelRetrievable": true
+  },
+  "phase18": {
+    "deleted": true,
+    "postDeleteVersion": 96
+  },
+  "phase19": {
+    "sentinelResults": 0,
+    "realQueriesPassed": 4,
+    "realQueriesTotal": 4
+  },
+  "phase20": {
+    "indexed": true,
+    "sources": 14,
+    "chunks": 68,
+    "reindexed": false
+  },
+  "phase21": {
+    "ollamaEndpoint": "http://localhost:11434",
+    "isLocalhost": true,
+    "externalCalls": 0
+  },
+  "phase22": {
+    "cdk": 3,
+    "k8s": 3,
+    "finops": 3,
+    "negative": 0
+  },
+  "phase23": {
+    "baselineSources": 14,
+    "finalSources": 14,
+    "baselineChunks": 68,
+    "finalChunks": 68,
+    "baselineTerms": 1315,
+    "finalTerms": 1315,
+    "baselineVersion": 88,
+    "finalVersion": 96
+  },
+  "finalPassCount": 53,
+  "finalFailCount": 0,
+  "timestamp": "2026-08-12T03:35:27.654Z"
+}
